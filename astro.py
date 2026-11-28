@@ -86,6 +86,12 @@ def F(R):
         fdb(R)
     ])
 
+def step_RK2(R, t, F, h):
+    K1 = h*F(R)
+    R2 = R.copy() + K1/2
+    K2 = h*F(R2)
+
+    return R + K2
 
 def step_RK4(R, t, F, h):
     K1 = F(R)
@@ -98,13 +104,33 @@ def step_RK4(R, t, F, h):
 
     return R + h/6 * (K1 + 2*K2 + 2*K3 + K4)
 
+def Euler(R=R, h=hour, t_final=year, F=F):
+    R_hist = [R]
+    for t in np.linspace(0, t_final, int(t_final/h)+1):
+
+        R += F(R) * h
+
+        R_hist.append(R.copy())
+
+    return R_hist
+
+def RK2(R=R, h=hour, t_final=year, F=F):
+    R_hist = [R]
+    for t in np.linspace(0, t_final, int(t_final/h)+1):
+
+        R = step_RK2(R, t, F, h)
+
+        R_hist.append(R.copy())
+
+    return R_hist
+
 def RK4(R=R, h=hour, t_final=year, F=F):
     R_hist = [R]
-    for t in np.linspace(0, t_final, int(t_final/h)):
+    for t in np.linspace(0, t_final, int(t_final/h)+1):
 
         R = step_RK4(R, t, F, h)
 
-        R_hist.append(R)
+        R_hist.append(R.copy())
     
     return R_hist
 
@@ -293,11 +319,10 @@ if __name__ == "__main__":
     H = hour
 
     R_hist = RK4(h=H)
-    print("RK done")
+    print("MN done")
 
 
     s_hist, l_hist = canviMarcSolTerra(R_hist, h=H)
-
     comprovacions(s_hist, l_hist, R_hist, h=H)
 
 
