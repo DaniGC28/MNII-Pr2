@@ -1,16 +1,17 @@
 import numpy as np
 import astro
+from astro import t0, l0
 
 def extracció_de_dades(list, index):
     resposta=[]
     for i in list:
-        resposta.append(i[index])
+        resposta.append((i[index]))
     return resposta
 
 
 #Fitxer de resultats
 fitxer=open("Resulats_rajos_sol.csv", 'w')
-g=np.genfromtxt('valor_de_gamma.csv')
+g=np.genfromtxt('valor_de_gamma.csv', delimiter=';', filling_values=np.nan)
 
 R_hist = astro.RK4()
 s_hist, l_hist = astro.canviMarcSolTerra(R_hist)
@@ -18,10 +19,11 @@ s_hist, l_hist = astro.canviMarcSolTerra(R_hist)
 #Dades:
 theta_0=42.46477584860007*np.pi/180 #latitud
 cos_theta_0=np.cos(theta_0)
-R_t=6371.0084*(10**3) #Radi de la terra
+R_t=6371.0084*(10**3)/l0 #Radi de la terra
 I= 3.828E26 #Irradiància del sol. Potència que emet a una esfera concènctrica amb el sol
-# gamma=g[0:0]
-gamma=10*np.pi/180
+I_0= 3.828E26 #Constant de normalització.
+gamma=g[0]*np.pi/180
+# gamma=10*np.pi/180
 
 #Comencem posant les dades de les posicions del sol per partició de temps.
 x_1=extracció_de_dades(s_hist, 0)
@@ -66,11 +68,11 @@ for i in range(N-1):
         delta_2=(np.pi/2)-epsilon_2
 
         #Potència
-        P[i]=(I*2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
+        P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
     elif (x_1[i]<noméssi):
         P[i]=0
 
 for p in P:
-    fitxer.write(str(p)+ ";")
+    fitxer.write(str((p)*I_0/(l0**2))+ ";")
 
 fitxer.close()
