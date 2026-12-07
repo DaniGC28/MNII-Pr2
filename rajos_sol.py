@@ -36,9 +36,9 @@ z_1=extracció_de_dades(s_hist, 2)
 # z_2=[]
 
 #Posem les dades de la posició de la cabanya
-x_3=R_t*np.cos(theta_0)
+x_3=R_t*np.cos(theta_0)/l0
 y_3=0
-z_3=R_t*np.sin(theta_0)
+z_3=R_t*np.sin(theta_0)/l0
 
 #Altres dades: Nombre de particions:
 N=len(x_1)
