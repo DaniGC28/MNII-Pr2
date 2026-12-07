@@ -19,19 +19,9 @@ def vector_s_prima_font_lluna(v_terra_sol,v_terra_lluna,radi_lunar):
         unitari_sol_lluna[i] = v_sol_lluna[i]/dist_Sol_Lluna
     v_s_prima = np.array(0,0,0)             # Vector que va del centre de la lluna a s'
     for i in range(3):
-        v_s_prima[i] = unitari_sol_lluna*s_prima_abs
+        v_s_prima[i] = unitari_sol_lluna[i]*s_prima_abs
     v_s_prima_final = np.array(0,0,0)       # Vector que va del cetnre de la terra a s'
     for i in range(3):
         v_s_prima_final[i] = v_s_prima[i] + v_terra_lluna[i]
     return v_s_prima_final
 
-
-def punt_L_1(x_2, y_2, z_2, x_3, y_3, z_3, s_x, s_y, s_z, R_l):
-    charlie_1=(x_3-s_x)**2+(y_3-s_y)**2+ (z_3-s_z)**2 #terme de segon ordre
-    charlie_2=2*(((x_3-x_2)*(x_3-s_x))+ ((y_3-y_2)*(y_3-s_y)) + ((z_3-z_2)*(z_3-s_z))) #terme d'ordre 1
-    charlie_3=((x_3-x_2)**2+(y_3-y_2)**2+ (z_3-z_2)**2)-(R_l**2)
-    q_1=(-charlie_2-np.sqrt(charlie_2**2 + (4*charlie_1*charlie_3)))/(2*charlie_1)
-    q_2=(-charlie_2+np.sqrt(charlie_2**2 + (4*charlie_1*charlie_3)))/(2*charlie_1)
-    L_11=np.array([(x_3+(q_1*(x_3-s_x))), (y_3+(q_1*(y_3-s_y))) , (z_3+(q_1*(z_3-s_z))) ])
-    L_12=np.array([(x_3+(q_2*(x_3-s_x))), (y_3+(q_2*(y_3-s_y))) , (z_3+(q_2*(z_3-s_z))) ])
-    return L_11, L_12
