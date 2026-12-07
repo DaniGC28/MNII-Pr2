@@ -1,1 +1,1 @@
-# Work in progress (Jan furro)
+# Work in progress
