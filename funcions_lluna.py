@@ -31,7 +31,7 @@ def vector_s_prima(v_terra_sol,v_terra_lluna,radi_lunar):
     return v_s_prima_final
 
 def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,N_punts_en_recta_s_prima_casa):
-    # Clàusula 1 : El feix no atravessa la Lluna?
+    # Clàusula 1 : El feix atravessa la Lluna?
     v_lluna_sol = [0,0,0]       # Vector que va del centre de la lluna a centre del sol.
     for i in range(3):
         v_lluna_sol[i] = v_terra_sol[i] - v_terra_lluna[i]
@@ -45,9 +45,9 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,
     prod_escalar_1 = np.dot(v_lluna_sol,v_s_prima_casa)
     theta_s = np.arccos(prod_escalar_1/(norma_v_lluna_sol*norma_v_s_prima_casa))
     if theta_s <= np.pi/2:
-        Clausula_1 = True    # El feix no atravessa la Lluna.
+        Clausula_1 = False    # El feix no atravessa la Lluna.
     else:
-        Clausula_1 = False   # El feix atravessa la Lluna.
+        Clausula_1 = True   # El feix atravessa la Lluna.
     # Clàusula 2 : El feix atravessa la Terra?
     unitari_s_prima_casa = np.array([0,0,0])
     for i in range(3):
