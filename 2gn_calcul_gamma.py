@@ -17,15 +17,16 @@ def extracció_de_dades(list, index):
 def funció(x_1,y_1, z_1, x_3, y_3, z_3, g, N, Delta):
     suma_2=0
     for i in range(N-1):
-        phi=np.arctan(y_1[i]/x_1[i])
-        v_11=np.array([(y_1[i]/np.sin(phi)), 0, z_1[i]])
-        v_13=np.array([x_3, y_3, z_3])
-        v_12=np.array([(y_1[i]/np.sin(phi))-x_3, 0, z_1[i]-z_3])
-        epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
-        delta_1=(np.pi/2)-epsilon_1
-        suma_2+=np.sin(delta_1-g)
-    promig_2=suma_2*Delta/(N-1)
-    return promig_2
+        noméssi= np.sqrt((R_t**2-y_1[i]**2-z_1[i]**2+np.sqrt((y_1[i]**2+z_1[i]**2-R_t**2)**2+4*(y_1[i]**2)))/2)
+        if ( x_1[i]>noméssi):
+            phi=np.arctan(y_1[i]/x_1[i])
+            v_11=np.array([(y_1[i]/np.sin(phi)), 0, z_1[i]])
+            v_13=np.array([x_3, y_3, z_3])
+            v_12=np.array([(y_1[i]/np.sin(phi))-x_3, 0, z_1[i]-z_3])
+            epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
+            delta_1=(np.pi/2)-epsilon_1
+            suma_2+=np.sin(delta_1-g)
+    return 0
 
 fitxer=open('valor_de_gamma.csv', 'w')
 
@@ -59,13 +60,15 @@ error=10**(-5)
 Delta=1/(N-2)
 suma=0
 for i in range(N-1):
-    phi=np.arctan(y_1[i]/x_1[i])
-    v_11=np.array([(y_1[i]/np.sin(phi)), 0, z_1[i]])
-    v_13=np.array([x_3, y_3, z_3])
-    v_12=np.array([(y_1[i]/np.sin(phi))-x_3, 0, z_1[i]-z_3])
-    epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
-    delta_1=(np.pi/2)-epsilon_1
-    suma+=delta_1
+    noméssi= np.sqrt((R_t**2-y_1[i]**2-z_1[i]**2+np.sqrt((y_1[i]**2+z_1[i]**2-R_t**2)**2+4*(y_1[i]**2)))/2)
+    if ( x_1[i]>noméssi):
+        phi=np.arctan(y_1[i]/x_1[i])
+        v_11=np.array([(y_1[i]/np.sin(phi)), 0, z_1[i]])
+        v_13=np.array([x_3, y_3, z_3])
+        v_12=np.array([(y_1[i]/np.sin(phi))-x_3, 0, z_1[i]-z_3])
+        epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
+        delta_1=(np.pi/2)-epsilon_1
+        suma+=delta_1
 promig=suma*(Delta/(N-1))
 
 gamma_0=promig-(4*np.pi/180)
