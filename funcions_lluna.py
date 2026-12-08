@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 def quof_fase_lluna(v_sol_terra,v_terra_lluna):
     dist_T_Sol = np.linalg.norm(v_sol_terra)
@@ -8,20 +9,96 @@ def quof_fase_lluna(v_sol_terra,v_terra_lluna):
     return (1-np.cos(theta_k))/2
 
 def vector_s_prima_font_lluna(v_terra_sol,v_terra_lluna,radi_lunar):
-    v_sol_lluna = np.array(0,0,0)       # Vector que va del centre de la lluna a centre del sol
+    v_lluna_sol = [0,0,0]       # Vector que va del centre de la lluna a centre del sol
     for i in range(3):
-        v_sol_lluna[i] = v_terra_sol[i] - v_terra_lluna[i]
-    dist_Sol_Lluna = np.linalg.norm(v_sol_lluna)
+        v_lluna_sol[i] = v_terra_sol[i] - v_terra_lluna[i]
+    v_lluna_sol = np.array(v_lluna_sol)
+    dist_lluna_sol = np.linalg.norm(v_lluna_sol)
     R = radi_lunar
-    s_prima_abs = abs((-dist_Sol_Lluna + R)/(-2*(dist_Sol_Lluna/R) + 3))
-    unitari_sol_lluna = np.array(0,0,0)     # Vector unitari de v_sol_lluna
+    s_prima_abs = abs((-dist_lluna_sol + R)/(-2*(dist_lluna_sol/R) + 3))
+    unitari_lluna_sol = [0,0,0]     # Vector unitari de v_sol_lluna
     for i in range(3):
-        unitari_sol_lluna[i] = v_sol_lluna[i]/dist_Sol_Lluna
-    v_s_prima = np.array(0,0,0)             # Vector que va del centre de la lluna a s'
+        unitari_lluna_sol[i] = v_lluna_sol[i]/dist_lluna_sol
+    unitari_lluna_sol = np.array(unitari_lluna_sol)
+    v_s_prima = [0,0,0]             # Vector que va del centre de la lluna a s'
     for i in range(3):
-        v_s_prima[i] = unitari_sol_lluna[i]*s_prima_abs
-    v_s_prima_final = np.array(0,0,0)       # Vector que va del cetnre de la terra a s'
+        v_s_prima[i] = unitari_lluna_sol[i]*s_prima_abs
+    v_s_prima = np.array(v_s_prima)
+    v_s_prima_final = [0,0,0]       # Vector que va del cetnre de la terra a s'
     for i in range(3):
         v_s_prima_final[i] = v_s_prima[i] + v_terra_lluna[i]
+    v_s_prima_final = np.array(v_s_prima_final)
     return v_s_prima_final
 
+def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,N_punts_en_recta_s_prima_casa):
+    # Condició 1 : El feix no atravessa la Lluna?
+    v_lluna_sol = [0,0,0]       # Vector que va del centre de la lluna a centre del sol.
+    for i in range(3):
+        v_lluna_sol[i] = v_terra_sol[i] - v_terra_lluna[i]
+    v_lluna_sol = np.array(v_lluna_sol)
+    v_s_prima_casa = [0,0,0]   # Vector que va des de s' a la casa.
+    for i in range(3):
+        v_s_prima_casa[i] = v_casa[i] - v_s_prima_final[i]
+    v_s_prima_casa = np.array(v_s_prima_casa)
+    norma_v_lluna_sol = np.linalg.norm(v_lluna_sol)
+    norma_v_s_prima_casa = np.linalg.norm(v_s_prima_casa)
+    prod_escalar_1 = np.dot(v_lluna_sol,v_s_prima_casa)
+    theta_s = np.arccos(prod_escalar_1/(norma_v_lluna_sol*norma_v_s_prima_casa))
+    if theta_s <= np.pi/2:
+        Condicio_1 = True    # El feix no atravessa la Lluna.
+    else:
+        Condicio_1 = False   # El feix atravessa la Lluna.
+    # Condició 2 : El feix atravessa la Terra?
+    unitari_s_prima_casa = np.array([0,0,0])
+    for i in range(3):
+        unitari_s_prima_casa[i] = v_s_prima_casa[i]/norma_v_s_prima_casa
+    n_punts_recta = np.linspace(0,norma_v_s_prima_casa,N_punts_en_recta_s_prima_casa)
+    Condicio_2 = False  # Començem dient que no atravessa la terra fins trobar el contrari.
+    for i in range(len(n_punts_recta)):
+        punt_estudi = [0,0,0]
+        for j in range(3):
+            punt_estudi[j] = v_s_prima_final[j] + unitari_s_prima_casa[j]*n_punts_recta[i]
+        punt_estudi = np.array(punt_estudi)
+        norma_punt_estudi = np.linalg.norm(punt_estudi)
+        if norma_punt_estudi < radi_terra:
+            Condicio_2 = True   # El feix atravessa la Terra
+            break
+    return Condicio_1,Condicio_2
+
+
+# Prova de que la recta de la condicio_2 funciona
+
+v_s_prima_final = np.array([10,0,10])
+v_casa = np.array([-1,-1,-1])
+
+v_s_prima_casa = [0,0,0]
+for i in range(3):
+    v_s_prima_casa[i] = v_casa[i] - v_s_prima_final[i]
+v_s_prima_casa = np.array(v_s_prima_casa)
+norma_v_s_prima_casa = np.linalg.norm(v_s_prima_casa)
+n_punts_recta = np.linspace(0,norma_v_s_prima_casa,100)
+unitari_s_prima_casa = [0,0,0]
+for i in range(3):
+    unitari_s_prima_casa[i] = v_s_prima_casa[i]/norma_v_s_prima_casa
+unitari_s_prima_casa = np.array(unitari_s_prima_casa)
+fig = plt.figure(figsize=(10,10))
+ax = fig.add_subplot(projection="3d")
+punts_x = np.zeros(len(n_punts_recta))
+punts_y = np.zeros(len(n_punts_recta))
+punts_z = np.zeros(len(n_punts_recta))
+for i in range(len(n_punts_recta)):
+    punt_estudi = [0,0,0]
+    for j in range(3):
+        punt_estudi[j] = v_s_prima_final[j] + unitari_s_prima_casa[j]*n_punts_recta[i]
+    punt_estudi = np.array(punt_estudi)
+    punts_x[i] = punt_estudi[0]
+    punts_y[i] = punt_estudi[1]
+    punts_z[i] = punt_estudi[2]
+
+ax.scatter(punts_x,punts_y,punts_z, label="recta")
+ax.scatter(10,0,10, label="s'")
+ax.scatter(-1,-1,-1, label = "casa")
+ax.set_xlabel('x')
+ax.set_ylabel('y')
+ax.set_zlabel('z')
+plt.show()
