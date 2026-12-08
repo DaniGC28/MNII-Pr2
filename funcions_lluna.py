@@ -30,7 +30,7 @@ def vector_s_prima(v_terra_sol,v_terra_lluna,radi_lunar):
     v_s_prima_final = np.array(v_s_prima_final)
     return v_s_prima_final
 
-def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,N_punts_en_recta_s_prima_casa):
+def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_lluna,radi_terra,N_punts_en_recta_s_prima_casa):
     # Clàusula 1 : El feix atravessa la Lluna?
     v_lluna_sol = [0,0,0]       # Vector que va del centre de la lluna a centre del sol.
     for i in range(3):
@@ -40,11 +40,22 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,
     for i in range(3):
         v_s_prima_casa[i] = v_casa[i] - v_s_prima_final[i]
     v_s_prima_casa = np.array(v_s_prima_casa)
+    v_lluna_s_prima = [0,0,0]   # Vector que va del centre de la lluna a s'
+    for i in range(3):
+        v_lluna_s_prima[i] = v_s_prima_final[i] - v_terra_lluna[i]
+    v_lluna_s_prima = np.array(v_lluna_s_prima)
+    norma_v_lluna_s_prima = np.linalg.norm(v_lluna_s_prima)
     norma_v_lluna_sol = np.linalg.norm(v_lluna_sol)
     norma_v_s_prima_casa = np.linalg.norm(v_s_prima_casa)
     prod_escalar_1 = np.dot(v_lluna_sol,v_s_prima_casa)
     theta_s = np.arccos(prod_escalar_1/(norma_v_lluna_sol*norma_v_s_prima_casa))
-    if theta_s <= np.pi/2:
+    # Angle límit
+    x_T = radi_lluna**2/norma_v_lluna_sol   # Punt des del centre de la lluna fins a la projecció en l'eix òptic del punt tangencial
+    Delta_x = x_T - norma_v_lluna_s_prima   # Punt des de s' cap a la projecció en l'eix òptic del punt tangencial
+    y_T = np.sqrt(radi_lluna**2 - x_T**2)   # Punt que descriu la distància lateral del punt tangencial a l'eix òptic
+    # amb Delta_x i y_t, podem calcular el vector S' --> T i trobar l'angle límit theta_T:
+    theta_T = np.arcos(Delta_x/(np.sqrt(Delta_x**2 + y_T**2)))
+    if theta_s <= theta_T:
         Clausula_1 = False    # El feix no atravessa la Lluna.
     else:
         Clausula_1 = True   # El feix atravessa la Lluna.
