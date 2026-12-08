@@ -31,7 +31,7 @@ def vector_s_prima(v_terra_sol,v_terra_lluna,radi_lunar):
     return v_s_prima_final
 
 def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,N_punts_en_recta_s_prima_casa):
-    # Condició 1 : El feix no atravessa la Lluna?
+    # Clàusula 1 : El feix no atravessa la Lluna?
     v_lluna_sol = [0,0,0]       # Vector que va del centre de la lluna a centre del sol.
     for i in range(3):
         v_lluna_sol[i] = v_terra_sol[i] - v_terra_lluna[i]
@@ -45,15 +45,15 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,
     prod_escalar_1 = np.dot(v_lluna_sol,v_s_prima_casa)
     theta_s = np.arccos(prod_escalar_1/(norma_v_lluna_sol*norma_v_s_prima_casa))
     if theta_s <= np.pi/2:
-        Condicio_1 = True    # El feix no atravessa la Lluna.
+        Clausula_1 = True    # El feix no atravessa la Lluna.
     else:
-        Condicio_1 = False   # El feix atravessa la Lluna.
-    # Condició 2 : El feix atravessa la Terra?
+        Clausula_1 = False   # El feix atravessa la Lluna.
+    # Clàusula 2 : El feix atravessa la Terra?
     unitari_s_prima_casa = np.array([0,0,0])
     for i in range(3):
         unitari_s_prima_casa[i] = v_s_prima_casa[i]/norma_v_s_prima_casa
     n_punts_recta = np.linspace(0,norma_v_s_prima_casa,N_punts_en_recta_s_prima_casa)
-    Condicio_2 = False  # Començem dient que no atravessa la terra fins trobar el contrari.
+    Clausula_2 = False  # Començem dient que no atravessa la terra fins trobar el contrari.
     for i in range(len(n_punts_recta)):
         punt_estudi = [0,0,0]
         for j in range(3):
@@ -61,9 +61,9 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,
         punt_estudi = np.array(punt_estudi)
         norma_punt_estudi = np.linalg.norm(punt_estudi)
         if norma_punt_estudi < radi_terra:
-            Condicio_2 = True   # El feix atravessa la Terra
+            Clausula_2 = True   # El feix atravessa la Terra
             break
-    return Condicio_1,Condicio_2
+    return Clausula_1,Clausula_2
 
 
 # Prova de que la recta de la condicio_2 funciona
