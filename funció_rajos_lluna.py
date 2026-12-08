@@ -53,7 +53,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         if ((x_1[i]-x_2[i])>condició_1) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
-            P_l[i]=(2/(d**2))*np.sin(delta_2)*np.sin(delta_1)*((np.tan(theta_0)*np.cos(0))+np.sin(0))
+            P_l[i]=albedo*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1)*((np.tan(theta_0)*np.cos(0))+np.sin(0))
 
     for i in range(N):
         P_l[i]=P_l[i]*I_0/(l0**2)
