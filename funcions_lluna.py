@@ -63,7 +63,10 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_terra,
         if norma_punt_estudi < radi_terra:
             Clausula_2 = True   # El feix atravessa la Terra
             break
-    return Clausula_1,Clausula_2
+    Penetracio_objecte = False
+    if Clausula_1 == True or Clausula_2 == True:
+        Penetracio_objecte = True
+    return Penetracio_objecte
 
 
 # Prova de que la recta de la condicio_2 funciona
