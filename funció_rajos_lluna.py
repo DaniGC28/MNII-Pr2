@@ -1,0 +1,104 @@
+from constants import l0, I, I_0, R_t, R_l, theta_0, albedo
+import funcions_lluna as fl
+import numpy as np
+
+def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
+    S_prima= [np.ones(3) for _ in range(N)]
+    P_l=np.zeros(N)
+    L=[np.ones(3) for _ in range(N)]
+    for i in range (N):
+        v_sol=np.array([x_1[i], y_1[i], z_1[i]])
+        v_lluna=np.array([x_2[i], y_2[i], z_2[i]])
+        r=np.array([x_3, y_3, z_3])
+        S_prima[i][0], S_prima[i][1], S_prima[i][2]=fl.vector_s_prima(v_sol, v_lluna, R_l)
+        L_1, L_2=fl.punt_L_1(x_1[i], y_1[i], z_1[i], x_2[i], y_2[i], z_2[i], S_prima[i][0], S_prima[i][1], S_prima[i][2], R_l)
+        dist_1= np.linalg.norm(r-L_1)
+        dist_2= np.linalg.norm(r-L_2)
+        b1=True
+        if dist_1>dist_2:
+            b_1=False
+            L[i]=L_2
+        if b_1: L[i]=L_1
+
+        
+        d=np.sqrt(((x_1[i]-x_2[i])**2)+((y_1[i]-y_2[i])**2)+((z_1[i]-z_2[i])**2))
+        theta_3=np.dot(np.array([0,0,L[i][2]-z_2[i]]), np.array([L[i][0]-x_2[i], L[i][1]-y_2[i], 0]))/(np.abs(L[i][2]-z_2[i])*np.linalg.norm(np.array([L[i][0]-x_2[i], L[i][1]-y_2[i], 0])))
+        cos_theta_3 = np.cos(theta_3)
+        cos_theta_4=(np.sqrt(((x_1[i]-x_2[i])**2)+ ((y_1[i]-y_2[i])**2)))/(np.sqrt(((x_1[i]-x_2[i])**2)+ ((y_1[i]-y_2[i])**2)+ ((z_1[i]-z_2[i])**2)))
+        #Delta 1
+        phi=np.arctan((y_1[i]-y_2[i])/(x_1[i]-x_2[i]))
+        v_11=np.array([((y_1[i]-y_2[i])/np.sin(phi)), 0, (z_1[i]-z_2[i])])
+        v_13=np.array([L[i][0], 0, L[i][0]])-v_lluna
+        v_12=v_11-v_13
+        # v_12=np.array([(y_1[i]/np.sin(phi))-x_3, 0, z_1[i]-z_3])
+        epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
+        delta_1=(np.pi/2)-epsilon_1
+
+        #Delta 2
+        v_21=np.array([((x_1[i]-x_2[i])*(cos_theta_3/cos_theta_4)), ((y_1[i]-y_2[i])*(cos_theta_3/cos_theta_4)), 0])
+        v_23=np.array([L[i][0]-x_2[i], L[i][1]-y_2[i], 0])
+        v_22=np.array([(x_1[i]*cos_theta_3/cos_theta_4-x_3),(y_1[i]*cos_theta_3/cos_theta_4),0])
+        epsilon_2=np.arccos((np.dot(v_23, v_22))/(np.linalg.norm(v_23)*np.linalg.norm(v_22)))
+        delta_2=(np.pi/2)-epsilon_2
+
+        v_5=np.array([x_1[i]-L[i][0], y_1[i]-L[i][1], z_1[i]-L[i][2]])
+        v_perp=np.array([L[i][0]-x_2[i], L[i][1]-y_2[i], L[i][i]-z_2[i]])
+        vector_n=np.array([((L[i][0]-x_2[i])*np.cos(0)+(L[i][2]-z_2[i])*np.sin(0)),0,  -(L[i][0]-x_2[i])*np.sin(0)+(L[i][2]-z_2[i])*np.cos(0)])
+        condició_1= np.sqrt((R_l**2-(y_1[i]-y_2[i])**2-(z_1[i]-z_2[i])**2+np.sqrt(((y_1[i]-y_2[i])**2+(z_1[i]-z_2[i])**2-R_l**2)**2+4*((y_1[i]-y_2[i])**2)))/2)
+        condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(vector_n)*np.linalg.norm(v_5))
+        condició_3=(np.dot(v_5, v_perp))/(np.linalg.norm(v_perp)*np.linalg.norm(v_5))
+
+        clàusula_1, clàusula_2= fl.clausules_lluna(v_lluna,v_sol,S_prima[i],r,R_l,R_t,10**4)
+
+        if ((x_1[i]-x_2[i])>condició_1) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
+            #Potència
+            # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
+            P_l[i]=(2/(d**2))*np.sin(delta_2)*np.sin(delta_1)*((np.tan(theta_0)*np.cos(0))+np.sin(0))
+
+    for i in range(N):
+        P_l[i]=P_l[i]*I_0/(l0**2)
+
+    return P_l
+
+def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, P_l):
+    P_l2=np.zeros(N-1)
+    cos_theta_0 = np.cos(theta_0)
+    for i in range(N-1):
+        v_sol=np.array([x_1[i], y_1[i], z_1[i]])
+        v_lluna=np.array([x_2[i], y_2[i], z_2[i]])
+        r=np.array([x_3, y_3, z_3])
+        cos_theta_1=(np.sqrt((L[i][0]**2)+ (L[i][1]**2)))/(np.sqrt((L[i][0]**2)+ (L[i][1]**2)+ (L[i][2]**2)))
+        d=np.sqrt(((L[i][0]-x_3)**2)+((L[i][1]-y_3)**2)+((L[i][2]-z_3)**2))
+
+        #Delta 1
+        phi=np.arctan(L[i][1]/L[i][0])
+        v_11=np.array([(L[i][1]/np.sin(phi)), 0, L[i][2]])
+        v_13=np.array([x_3, y_3, z_3])
+        v_12=np.array([(L[i][1]/np.sin(phi))-x_3, 0, L[i][2]-z_3])
+        epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
+        delta_1=(np.pi/2)-epsilon_1
+
+        #Delta 2
+        v_21=np.array([(L[i][0]*(cos_theta_0/cos_theta_1)), (L[i][1]*(cos_theta_0/cos_theta_1)), 0])
+        v_23=np.array([x_3, 0, 0])
+        v_22=np.array([(L[i][0]*cos_theta_0/cos_theta_1-x_3),(L[i][i]*cos_theta_0/cos_theta_1),0])
+        epsilon_2=np.arccos((np.dot(v_23, v_22))/(np.linalg.norm(v_23)*np.linalg.norm(v_22)))
+        delta_2=(np.pi/2)-epsilon_2
+
+        v_5=np.array([L[i][0]-x_3, L[i][1]-y_3, L[i][2]-z_3])
+        v_perp=np.array([x_3, 0, z_3])
+        vector_n=np.array([(x_3*np.cos(gamma)+z_3*np.sin(gamma)),0,  -x_3*np.sin(gamma)+z_3*np.cos(gamma)])
+        condició_1= np.sqrt((R_t**2-L[i][1]**2-L[i][2]**2+np.sqrt((L[i][1]**2+L[i][2]**2-R_t**2)**2+4*(L[i][1]**2)))/2)
+        condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(vector_n)*np.linalg.norm(v_5))
+        condició_3=(np.dot(v_5, v_perp))/(np.linalg.norm(v_perp)*np.linalg.norm(v_5))
+
+        clàusula_1, clàusula_2= fl.clausules_lluna(v_lluna,v_sol,S_prima[i],r,R_l,R_t,10**4)
+
+        if (L[i][0]>condició_1) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
+            #Potència
+            # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
+            P_l2[i]=(P_l/I_0)*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
+    
+    for i in range(N-1):
+        P_l2[i]=P_l2[i]*I_0/(l0**2)
+    return P_l2
