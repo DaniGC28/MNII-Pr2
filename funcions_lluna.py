@@ -8,7 +8,7 @@ def quof_fase_lluna(v_sol_terra,v_terra_lluna):
     theta_k = np.arccos((prod_escalar)/(dist_T_Sol*dist_T_Lluna))
     return (1-np.cos(theta_k))/2
 
-def vector_s_prima_font_lluna(v_terra_sol,v_terra_lluna,radi_lunar):
+def vector_s_prima(v_terra_sol,v_terra_lluna,radi_lunar):
     v_lluna_sol = [0,0,0]       # Vector que va del centre de la lluna a centre del sol
     for i in range(3):
         v_lluna_sol[i] = v_terra_sol[i] - v_terra_lluna[i]
