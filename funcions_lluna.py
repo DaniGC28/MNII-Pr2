@@ -30,6 +30,16 @@ def vector_s_prima(v_terra_sol,v_terra_lluna,radi_lunar):
     v_s_prima_final = np.array(v_s_prima_final)
     return v_s_prima_final
 
+def punt_L_1(x_2, y_2, z_2, x_3, y_3, z_3, s_x, s_y, s_z, R_l):
+    charlie_1=(x_3-s_x)**2 + (y_3-s_y)**2 + (z_3- s_z)**2 #Terme quadràtic
+    charlie_2=2*(((x_3-x_2)*(x_3-s_x))+((y_3-y_2)*(y_3-s_y))+((z_3-z_2)*(z_3-s_z))) #Terme d'ordre 1
+    charlie_3= -R_l**2+ (x_3-x_2)**2 + (y_3-y_2)**2 + (z_3-z_2)**2
+    q_1= (-charlie_2 + np.sqrt((charlie_2**2)+(4*charlie_1*charlie_3)))/(2*charlie_1)
+    q_2= (-charlie_2 - np.sqrt((charlie_2**2)+(4*charlie_1*charlie_3)))/(2*charlie_1)
+    L_1= np.array([(x_3+q_1*(x_3-s_x)), (y_3+q_1*(y_3-s_y)), (z_3+q_1*(z_3- s_z))])
+    L_2= np.array([(x_3+q_2*(x_3-s_x)), (y_3+q_2*(y_3-s_y)), (z_3+q_2*(z_3- s_z))])
+    return L_1, L_2
+
 def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_lluna,radi_terra,N_punts_en_recta_s_prima_casa):
     # Clàusula 1 : El feix atravessa la Lluna?
     v_lluna_sol = [0,0,0]       # Vector que va del centre de la lluna a centre del sol.
