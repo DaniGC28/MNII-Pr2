@@ -1,5 +1,5 @@
 import numpy as np
-import matplotlib.pyplot as plt
+# import matplotlib.pyplot as plt
 
 def quof_fase_lluna(v_sol_terra,v_terra_lluna):
     dist_T_Sol = np.linalg.norm(v_sol_terra)
@@ -89,37 +89,36 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_lluna,
 
 # Prova de que la recta de la condicio_2 funciona
 
-v_s_prima_final = np.array([10,0,10])
-v_casa = np.array([-1,-1,-1])
+# v_s_prima_final = np.array([10,0,10])
+# v_casa = np.array([-1,-1,-1])
 
-v_s_prima_casa = [0,0,0]
-for i in range(3):
-    v_s_prima_casa[i] = v_casa[i] - v_s_prima_final[i]
-v_s_prima_casa = np.array(v_s_prima_casa)
-norma_v_s_prima_casa = np.linalg.norm(v_s_prima_casa)
-n_punts_recta = np.linspace(0,norma_v_s_prima_casa,100)
-unitari_s_prima_casa = [0,0,0]
-for i in range(3):
-    unitari_s_prima_casa[i] = v_s_prima_casa[i]/norma_v_s_prima_casa
-unitari_s_prima_casa = np.array(unitari_s_prima_casa)
-fig = plt.figure(figsize=(10,10))
-ax = fig.add_subplot(projection="3d")
-punts_x = np.zeros(len(n_punts_recta))
-punts_y = np.zeros(len(n_punts_recta))
-punts_z = np.zeros(len(n_punts_recta))
-for i in range(len(n_punts_recta)):
-    punt_estudi = [0,0,0]
-    for j in range(3):
-        punt_estudi[j] = v_s_prima_final[j] + unitari_s_prima_casa[j]*n_punts_recta[i]
-    punt_estudi = np.array(punt_estudi)
-    punts_x[i] = punt_estudi[0]
-    punts_y[i] = punt_estudi[1]
-    punts_z[i] = punt_estudi[2]
-
-ax.scatter(punts_x,punts_y,punts_z, label="recta")
-ax.scatter(10,0,10, label="s'")
-ax.scatter(-1,-1,-1, label = "casa")
-ax.set_xlabel('x')
-ax.set_ylabel('y')
-ax.set_zlabel('z')
-plt.show()
+# v_s_prima_casa = [0,0,0]
+# for i in range(3):
+#     v_s_prima_casa[i] = v_casa[i] - v_s_prima_final[i]
+# v_s_prima_casa = np.array(v_s_prima_casa)
+# norma_v_s_prima_casa = np.linalg.norm(v_s_prima_casa)
+# n_punts_recta = np.linspace(0,norma_v_s_prima_casa,100)
+# unitari_s_prima_casa = [0,0,0]
+# for i in range(3):
+#     unitari_s_prima_casa[i] = v_s_prima_casa[i]/norma_v_s_prima_casa
+# unitari_s_prima_casa = np.array(unitari_s_prima_casa)
+# fig = plt.figure(figsize=(10,10))
+# ax = fig.add_subplot(projection="3d")
+# punts_x = np.zeros(len(n_punts_recta))
+# punts_y = np.zeros(len(n_punts_recta))
+# punts_z = np.zeros(len(n_punts_recta))
+# for i in range(len(n_punts_recta)):
+#     punt_estudi = [0,0,0]
+#     for j in range(3):
+#         punt_estudi[j] = v_s_prima_final[j] + unitari_s_prima_casa[j]*n_punts_recta[i]
+#     punt_estudi = np.array(punt_estudi)
+#     punts_x[i] = punt_estudi[0]
+#     punts_y[i] = punt_estudi[1]
+#     punts_z[i] = punt_estudi[2]
+# ax.scatter(punts_x,punts_y,punts_z, label="recta")
+# ax.scatter(10,0,10, label="s'")
+# ax.scatter(-1,-1,-1, label = "casa")
+# ax.set_xlabel('x')
+# ax.set_ylabel('y')
+# ax.set_zlabel('z')
+# plt.show()
