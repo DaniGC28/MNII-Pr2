@@ -15,7 +15,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         L_1, L_2=fl.punt_L_1(x_1[i], y_1[i], z_1[i], x_2[i], y_2[i], z_2[i], S_prima[i][0], S_prima[i][1], S_prima[i][2], R_l)
         dist_1= np.linalg.norm(r-L_1)
         dist_2= np.linalg.norm(r-L_2)
-        b1=True
+        b_1=True
         if dist_1>dist_2:
             b_1=False
             L[i]=L_2
@@ -43,7 +43,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         delta_2=(np.pi/2)-epsilon_2
 
         v_5=np.array([x_1[i]-L[i][0], y_1[i]-L[i][1], z_1[i]-L[i][2]])
-        v_perp=np.array([L[i][0]-x_2[i], L[i][1]-y_2[i], L[i][i]-z_2[i]])
+        v_perp=np.array([L[i][0]-x_2[i], L[i][1]-y_2[i], L[i][2]-z_2[i]])
         vector_n=np.array([((L[i][0]-x_2[i])*np.cos(0)+(L[i][2]-z_2[i])*np.sin(0)),0,  -(L[i][0]-x_2[i])*np.sin(0)+(L[i][2]-z_2[i])*np.cos(0)])
         condició_1= np.sqrt((R_l**2-(y_1[i]-y_2[i])**2-(z_1[i]-z_2[i])**2+np.sqrt(((y_1[i]-y_2[i])**2+(z_1[i]-z_2[i])**2-R_l**2)**2+4*((y_1[i]-y_2[i])**2)))/2)
         condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(vector_n)*np.linalg.norm(v_5))

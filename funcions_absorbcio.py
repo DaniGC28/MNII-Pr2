@@ -31,11 +31,11 @@ def absorcio(v_terra_casa,v_raig,R_t,y_atm,k_total):    # v_raig pot ser v_sol_c
     absorbcio_1 = np.exp(-m_1*k_total)
 
     # 2) Millora del model a 1r ordre Kasten i Young:
-    m_2 = 1/(np.cos(z) + 0.50572*(96.07995 - np.rad2deg(z))^(-1.6364))
+    m_2 = 1/(np.cos(z) + 0.50572*(96.07995 - np.rad2deg(z))**(-1.6364))
     absorbcio_2 = np.exp(-m_2*k_total)
 
     # 3) Capa esfèrica amb y_atm eficaç
     r = R_t/y_atm
-    m_3 = np.sqrt((r*np.cos(z))^2 + 2*r + 1) - r*np.cos(z)
+    m_3 = np.sqrt((r*np.cos(z))**2 + 2*r + 1) - r*np.cos(z)
     absorbcio_3 = np.exp(-m_3*k_total)
     return absorbcio_1, absorbcio_2, absorbcio_3

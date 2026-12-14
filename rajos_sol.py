@@ -11,8 +11,7 @@ def extracció_de_dades(list, index):
     return resposta
 
 
-#Fitxer de resultats
-fitxer=open("Resulats_rajos_sol.csv", 'w')
+
 g=np.genfromtxt('valor_de_gamma.csv', delimiter=';', filling_values=np.nan)
 
 R_hist = astro.RK4()
@@ -82,7 +81,4 @@ N=len(x_1)
 #         P[i]=(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
 
 P=frs.rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N)
-for p in P:
-    fitxer.write(str(p)+ ";")
-
-fitxer.close()
+np.savetxt("Resultats_rajos_sol.csv", P.reshape(1, -1), delimiter=";")

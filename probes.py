@@ -8,8 +8,7 @@ def extracció_de_dades(list, index):
     return resposta
 
 
-#Fitxer de resultats
-fitxer=open("Resulats_rajos_sol.csv", 'w')
+
 g=np.genfromtxt('valor_de_gamma.csv')
 
 R_hist = astro.RK4()

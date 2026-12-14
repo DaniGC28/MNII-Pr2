@@ -17,7 +17,7 @@ def extracció_de_dades(list, index):
 fitxer=open("Potencia.csv", 'w')
 g=np.genfromtxt('valor_de_gamma.csv', delimiter=';', filling_values=np.nan)
 
-R_hist= astro.Rk4()
+R_hist= astro.RK4()
 s_hist, l_hist= astro.canviMarcSolTerra(R_hist)
 
 
@@ -36,8 +36,8 @@ z_3=R_casa*np.cos(theta_0)
 
 
 N=len(x_1)
-if len(x_1)!=x_2:
-    print("Error en longitud de llistes posicions sol-lluna")
+if len(x_1)!=len(x_2):
+    print(f"Error en longitud de llistes posicions sol-lluna")
     exit()
 
 P=np.zeros(N-1)
@@ -48,7 +48,4 @@ P_l2=frl.funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N, g
 for i in range(N-1):
     P[i]+=P_s[i] + P_l2[i]
 
-for p in P:
-    fitxer.write(str(p) + ";")
-
-fitxer.close()
+np.savetxt("Potencia.csv", P, delimiter=";")
