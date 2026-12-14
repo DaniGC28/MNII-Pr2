@@ -4,10 +4,14 @@ import numpy as np
 l0 = l0
 t0= t0
 R_t=6371.0084*(10**3)/l0 #Radi de la terra normalitzat
+R_e=6378.137*(10**3)/l0  #Radi al equador
+R_p=6356.752*(10**3)/l0  #Radi als pols
 I= 3.828E26 #Irradiància del sol. Potència que emet a una esfera concènctrica amb el sol
 I_0= 3.828E26 #Constant de normalització.
 R_l=(1738.1+1736.0)*1000/(2*l0)
-theta_0=42.46477584860007*np.pi/180 #latitud
+theta_0=np.radians(42.46477584860007) #latitud
+refugi_lon = np.radians(1.7455967387680447)#longitud
+refugi_h = 2220/l0
 albedo=0.11
 
 # Constants rellevants per definir l'absorció atmosfèrica:

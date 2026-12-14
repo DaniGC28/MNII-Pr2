@@ -2,6 +2,7 @@ import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib import animation as ani
 from termcolor import colored
+from constants import theta_0 as refugi_lat, refugi_lon
 
 ### Totes les dades amb # check han estat trobades a ssd.jpl.nasa.gov
 # Constants
@@ -18,6 +19,7 @@ year = day*365
 eps    = np.radians(23.44)
 eix_terra = eix = np.array([0, np.sin(eps), np.cos(eps)])
 omega  = 7.2921159e-5
+
 
 
 # valors inicials
@@ -138,6 +140,7 @@ def canviMarcSolTerra(R_hist, h=hour):
     t=0
     s_hist=[]
     l_hist=[]
+
     for R in R_hist:
 
         th = theta0 + omega*t
@@ -152,8 +155,8 @@ def canviMarcSolTerra(R_hist, h=hour):
         ])
 
         Rz = np.array([
-            [ np.cos(th), np.sin(th), 0],
-            [-np.sin(th), np.cos(th), 0],
+            [ np.cos(th+refugi_lon), np.sin(th+refugi_lon), 0],
+            [-np.sin(th+refugi_lon), np.cos(th+refugi_lon), 0],
             [ 0,          0,          1],
         ])
 
@@ -309,7 +312,6 @@ def meridia(t):
                     -y_eq*np.sin(eps)])
 
 
-
         
 
 
@@ -321,9 +323,8 @@ if __name__ == "__main__":
     R_hist = RK4(h=H)
     print("MN done")
 
-
-    s_hist, l_hist = canviMarcSolTerra(R_hist, h=H)
-    comprovacions(s_hist, l_hist, R_hist, h=H)
+    
+    #comprovacions(s_hist, l_hist, R_hist, h=H)
 
 
     

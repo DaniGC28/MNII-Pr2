@@ -1,7 +1,7 @@
 import numpy as np
 import astro
 from astro import t0, l0
-from constants import theta_0, I, I_0, t0, R_t
+from constants import theta_0, I, I_0, t0, R_t, R_e, R_p, refugi_h
 import funció_rajos_sol as frs
 
 def extracció_de_dades(list, index):
@@ -37,10 +37,12 @@ z_1=extracció_de_dades(s_hist, 2)
 # y_2=[]
 # z_2=[]
 
-#Posem les dades de la posició de la cabanya
-x_3=R_t*np.cos(theta_0)/l0
+#Posem les dades de la posició de la cabanya, el segon terme sumat és la alçada respecte el nivell del mar
+x_3=R_e / np.sqrt(1 + R_p**2/R_e**2 * np.tan(theta_0)**2) 
 y_3=0
-z_3=R_t*np.sin(theta_0)/l0
+z_3=R_p**2/R_e**2 * x_3 * np.tan(theta_0)
+x_3 += refugi_h * np.cos(theta_0)
+z_3 += refugi_h * np.sin(theta_0)
 
 #Altres dades: Nombre de particions:
 N=len(x_1)
