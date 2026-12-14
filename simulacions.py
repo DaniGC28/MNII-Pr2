@@ -14,7 +14,7 @@ hour = 3600
 day  = hour*24
 year = day*365
 
-eps    = np.radians(23.44)
+eps    = np.radians(23.44) # rotació de la terra sobre l'eclíptica
 eix_terra = eix = np.array([0, np.sin(eps), np.cos(eps)])
 omega  = 7.2921159e-5
 
