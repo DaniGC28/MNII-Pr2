@@ -1,8 +1,23 @@
-from astro import l0, t0
 import numpy as np
 
-l0 = l0
-t0= t0
+### Totes les dades amb # check han estat trobades a ssd.jpl.nasa.gov
+# Constants
+
+G  = 6.67430e-11     # check   
+Mt = 5.97217e24      # check
+Ml = 7.342e22       
+Ms = 1.98841e30       
+
+hour = 3600
+day  = hour*24
+year = day*365
+
+eps    = np.radians(23.44)
+eix_terra = eix = np.array([0, np.sin(eps), np.cos(eps)])
+omega  = 7.2921159e-5
+
+l0 = 384400000 # normalització
+t0 = np.sqrt(l0**3/((Mt+Ms)*G))
 R_t=6371.0084*(10**3)/l0 #Radi de la terra normalitzat
 
 R_e=6378.137*(10**3)/l0  #Radi al equador

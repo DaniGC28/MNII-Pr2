@@ -2,23 +2,9 @@ import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib import animation as ani
 from termcolor import colored
-from constants import theta_0 as refugi_lat, refugi_lon
+from constants import theta_0 as refugi_lat, refugi_lon, l0, t0, G, Mt, Ml, Ms, hour, day, year, eps, eix_terra, omega
 
-### Totes les dades amb # check han estat trobades a ssd.jpl.nasa.gov
-# Constants
 
-G  = 6.67430e-11     # check   
-Mt = 5.97217e24      # check
-Ml = 7.342e22       
-Ms = 1.98841e30       
-
-hour = 3600
-day  = hour*24
-year = day*365
-
-eps    = np.radians(23.44)
-eix_terra = eix = np.array([0, np.sin(eps), np.cos(eps)])
-omega  = 7.2921159e-5
 
 
 
@@ -36,10 +22,6 @@ R = np.array([a, da, b, db])
 m0 = np.array([-0.1850, 0.9016, -0.3909])           # centre terra -> lat=0 lon=0
 theta0 = np.radians(100.66)
 
-
-# normalització
-l0 = 384400000
-t0 = np.sqrt(l0**3/((Mt+Ms)*G))
 
 coefB = Ml/(Ms+Mt)
 coefC = (Ms+Ml)/(Ms+Mt)
