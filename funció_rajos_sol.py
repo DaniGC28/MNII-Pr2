@@ -1,5 +1,6 @@
 import numpy as np
-from constants import theta_0, R_t, I_0, l0
+from constants import theta_0, R_t, I_0, l0, y_atm, k_total
+import funcions_absorbcio as fa
 
 
 def rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N):
@@ -8,6 +9,8 @@ def rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N):
     for i in range(N-1):
         cos_theta_1=(np.sqrt((x_1[i]**2)+ (y_1[i]**2)))/(np.sqrt((x_1[i]**2)+ (y_1[i]**2)+ (z_1[i]**2)))
         d=np.sqrt(((x_1[i]-x_3)**2)+((y_1[i]-y_3)**2)+((z_1[i]-z_3)**2))
+        v_sc=np.array([x_1[i]- x_3, y_1[i]- y_3, z_1[i]-z_3]) #sol casa
+        r=np.array([x_3, y_3, z_3])
 
         #Delta 1
         phi=np.arctan(y_1[i]/x_1[i])
@@ -34,7 +37,8 @@ def rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N):
         if (x_1[i]>condició_1) and (condició_2>0) and (condició_3>0):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
-            P[i]=(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
+            deca, echo, K=fa.absorcio(r, v_sc, R_t+(2000/l0), y_atm, k_total)
+            P[i]=(2*K/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
 
     for i in range(N-1):
         P[i]=P[i]*I_0/(l0**2)

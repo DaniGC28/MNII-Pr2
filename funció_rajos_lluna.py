@@ -1,6 +1,7 @@
-from constants import l0, I, I_0, R_t, R_l, theta_0, albedo
+from constants import l0, I, I_0, R_t, R_l, theta_0, albedo, y_atm, k_total
 import funcions_lluna as fl
 import numpy as np
+import funcions_absorbcio as fa
 
 def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
     S_prima= [np.ones(3) for _ in range(N)]
@@ -67,6 +68,7 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         v_sol=np.array([x_1[i], y_1[i], z_1[i]])
         v_lluna=np.array([x_2[i], y_2[i], z_2[i]])
         r=np.array([x_3, y_3, z_3])
+        v_sc =np.array([S_prima[i][0]-x_3, S_prima[i][1]- y_3, S_prima[i][2]- z_3])
         cos_theta_1=(np.sqrt((L[i][0]**2)+ (L[i][1]**2)))/(np.sqrt((L[i][0]**2)+ (L[i][1]**2)+ (L[i][2]**2)))
         d=np.sqrt(((L[i][0]-x_3)**2)+((L[i][1]-y_3)**2)+((L[i][2]-z_3)**2))
 
@@ -97,8 +99,9 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         if (L[i][0]>condició_1) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
-            P_l2[i]=(P_l/I_0)*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
-    
+            Q=fl.quof_fase_lluna(v_sol, v_lluna)
+            deca, echo, K=fa.absorcio(r, v_sc, R_t+(2000/l0), y_atm, k_total)
+            P_l2[i]=(P_l*Q*K/I_0)*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
     for i in range(N-1):
         P_l2[i]=P_l2[i]*I_0/(l0**2)
     return P_l2

@@ -23,7 +23,7 @@ def absorcio(v_terra_casa,v_raig,R_t,y_atm,k_total):    # v_raig pot ser v_sol_c
     z = np.arccos(prod_uw/(norm_u*norm_w))
 
     # 1) A 1r ordre, m = 1/cos(z):
-    if cos(z) =! 0:
+    if np.cos(z) != 0:
         m_1 = 1/(np.cos(z))
     else:
         m_1 = 0
@@ -34,8 +34,8 @@ def absorcio(v_terra_casa,v_raig,R_t,y_atm,k_total):    # v_raig pot ser v_sol_c
     m_2 = 1/(np.cos(z) + 0.50572*(96.07995 - np.rad2deg(z))^(-1.6364))
     absorbcio_2 = np.exp(-m_2*k_total)
 
-    # 3) Capa esfèrica amb y_atm eficas
+    # 3) Capa esfèrica amb y_atm eficaç
     r = R_t/y_atm
-    m_3 = np.sqrt((r*np.cos(z))^2 + 2*r + 1) - r*cos(z)
+    m_3 = np.sqrt((r*np.cos(z))^2 + 2*r + 1) - r*np.cos(z)
     absorbcio_3 = np.exp(-m_3*k_total)
     return absorbcio_1, absorbcio_2, absorbcio_3
