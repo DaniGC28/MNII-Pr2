@@ -20,6 +20,8 @@ l0 = 384400000 # normalització
 t0 = np.sqrt(l0**3/((Mt+Ms)*G))
 R_t=6371.0084*(10**3)/l0 #Radi de la terra normalitzat
 
+altitud_casa = 2125/l0
+
 R_e=6378.137*(10**3)/l0  #Radi al equador
 R_p=6356.752*(10**3)/l0  #Radi als pols
 I= 3.828E26 #Irradiància del sol. Potència que emet a una esfera concènctrica amb el sol
