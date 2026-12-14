@@ -26,16 +26,34 @@ def simulacio_nuvols(rad, h=hour, anys_a_simular=1):
     t = nuvols["time"].dt
     nuvols = nuvols[~((t.month == 2) & (t.day == 29))]
 
-    escenaris = {any_: grup["f"].to_numpy() for any_, grup in nuvols.groupby(nuvols["time"].dt.year)}
+    escenaris = {any_: grup.set_index("time")["f"] for any_, grup in nuvols.groupby(nuvols["time"].dt.year)}
 
     data_inici = pd.Timestamp("2027-01-01 00:00:00")
     hores = []
     for i in range(len(rad)):
-        hores.append(data_inici + pd.to_timedelta(np.floor(i*h), unit="h"))
+        hores.append(data_inici + pd.to_timedelta(np.floor(i*h/hour), unit="h"))
 
-    print(hores)
+    resultats = {}
+    for any, f in escenaris.items():
+        f_sim = f.copy()
+
+        # Traslladem les dates de l'any meteorològic al 2027
+        f_sim.index = f_sim.index.map(
+            lambda t: t.replace(year=2027)
+        )
+
+        factors = f_sim.reindex(hores)
+        if factors.isna().any():
+            raise ValueError("Falten dades meteorològiques per alguna hora de la simulació")
+        
+
+        resultats[any] = rad * factors.to_numpy()
+
+    return resultats
 
 
 if __name__ == "__main__":
-    rad = np.genfromtxt("Resulats_rajos_sol.csv", delimiter=";")
-    print(rad)
+    print("running from file")
+    rad = np.random.randint(0, 21, size=365*24)
+
+    simulacio_nuvols(rad, anys_a_simular=15)
