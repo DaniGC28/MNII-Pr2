@@ -20,6 +20,8 @@ l0 = 384400000 # normalització
 t0 = np.sqrt(l0**3/((Mt+Ms)*G))
 R_t=6371.0084*(10**3)/l0 #Radi de la terra normalitzat
 
+altitud_casa = 2125/l0
+
 R_e=6378.137*(10**3)/l0  #Radi al equador
 R_p=6356.752*(10**3)/l0  #Radi als pols
 I= 3.828E26 #Irradiància del sol. Potència que emet a una esfera concènctrica amb el sol
@@ -29,7 +31,7 @@ theta_0=np.radians(42.46477584860007) #latitud
 refugi_lon = np.radians(1.7455967387680447)#longitud
 refugi_h = 2220/l0
 albedo=0.11
-R_casa=np.sqrt(1+np.tan(theta_0))*np.sqrt((1/R_e)**2 + (np.tan(theta_0)/R_p)**2)
+R_casa=np.sqrt(1+np.tan(theta_0))/(np.sqrt((1/R_e)**2 + (np.tan(theta_0)/R_p)**2)*l0)
 
 # Constants rellevants per definir l'absorció atmosfèrica:
 

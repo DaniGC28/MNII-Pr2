@@ -74,11 +74,14 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_lluna,
     for i in range(3):
         unitari_s_prima_casa[i] = v_s_prima_casa[i]/norma_v_s_prima_casa
     n_punts_recta = np.linspace(0,norma_v_s_prima_casa,N_punts_en_recta_s_prima_casa)
+    u=np.ones(len(n_punts_recta))
+    C = 2/norma_v_s_prima_casa       # Constant de pronunciació
+    for i in range(len(u)): u[i]=norma_v_s_prima_casa*np.exp(n_punts_recta[i]*C)
     Clausula_2 = False  # Començem dient que no atravessa la terra fins trobar el contrari.
     for i in range(len(n_punts_recta)):
         punt_estudi = [0,0,0]
         for j in range(3):
-            punt_estudi[j] = v_s_prima_final[j] + unitari_s_prima_casa[j]*n_punts_recta[i]
+            punt_estudi[j] = v_s_prima_final[j] + unitari_s_prima_casa[j]*u[i]
         punt_estudi = np.array(punt_estudi)
         norma_punt_estudi = np.linalg.norm(punt_estudi)
         if norma_punt_estudi < radi_terra:
@@ -86,6 +89,7 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_lluna,
             break
     return Clausula_1,Clausula_2
 
+# utilitzar spicy.stats.expon.pdf
 
 # Prova de que la recta de la condicio_2 funciona
 

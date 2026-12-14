@@ -1,7 +1,7 @@
-from constants import l0, I, I_0, R_t, R_l, theta_0, albedo, y_atm, k_total, refugi_h
+from constants import l0, I, I_0, R_t, R_l, theta_0, albedo, y_atm, k_total, refugi_h, R_e, R_p
 import funcions_lluna as fl
 import numpy as np
-import funcions_absorbcio as fa
+import funcions_absorcio as fa
 
 def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
     S_prima= [np.ones(3) for _ in range(N)]
@@ -17,9 +17,9 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         dist_2= np.linalg.norm(r-L_2)
         b_1=True
         if dist_1>dist_2:
-            b_1=False
+            b1=False
             L[i]=L_2
-        if b_1: L[i]=L_1
+        if b1: L[i]=L_1
 
         
         d=np.sqrt(((x_1[i]-x_2[i])**2)+((y_1[i]-y_2[i])**2)+((z_1[i]-z_2[i])**2))
@@ -49,7 +49,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(vector_n)*np.linalg.norm(v_5))
         condició_3=(np.dot(v_5, v_perp))/(np.linalg.norm(v_perp)*np.linalg.norm(v_5))
 
-        clàusula_1, clàusula_2= fl.clausules_lluna(v_lluna,v_sol,S_prima[i],r,R_l,R_t,10**4)
+        clàusula_1, clàusula_2= fl.clausules_lluna(v_lluna,v_sol,S_prima[i],r,R_l,R_t,1000)
 
         if ((x_1[i]-x_2[i])>condició_1) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
             #Potència
@@ -88,7 +88,7 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         delta_2=(np.pi/2)-epsilon_2
 
         v_5=np.array([L[i][0]-x_3, L[i][1]-y_3, L[i][2]-z_3])
-        v_perp=np.array([x_3, 0, z_3])
+        v_perp=np.array([(2*x_3/(R_e**2)), 0, (2*z_3/(R_p**2))])
         vector_n=np.array([(x_3*np.cos(gamma)+z_3*np.sin(gamma)),0,  -x_3*np.sin(gamma)+z_3*np.cos(gamma)])
         condició_1= np.sqrt((R_t**2-L[i][1]**2-L[i][2]**2+np.sqrt((L[i][1]**2+L[i][2]**2-R_t**2)**2+4*(L[i][1]**2)))/2)
         condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(vector_n)*np.linalg.norm(v_5))
