@@ -64,7 +64,7 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_lluna,
     Delta_x = x_T - norma_v_lluna_s_prima   # Punt des de s' cap a la projecció en l'eix òptic del punt tangencial
     y_T = np.sqrt(radi_lluna**2 - x_T**2)   # Punt que descriu la distància lateral del punt tangencial a l'eix òptic
     # amb Delta_x i y_t, podem calcular el vector S' --> T i trobar l'angle límit theta_T:
-    theta_T = np.arcos(Delta_x/(np.sqrt(Delta_x**2 + y_T**2)))
+    theta_T = np.arccos(Delta_x/(np.sqrt(Delta_x**2 + y_T**2)))
     if theta_s <= theta_T:
         Clausula_1 = False    # El feix no atravessa la Lluna.
     else:
