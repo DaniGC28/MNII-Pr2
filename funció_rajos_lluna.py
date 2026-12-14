@@ -1,4 +1,4 @@
-from constants import l0, I, I_0, R_t, R_l, theta_0, albedo, y_atm, k_total
+from constants import l0, I, I_0, R_t, R_l, theta_0, albedo, y_atm, k_total, refugi_h
 import funcions_lluna as fl
 import numpy as np
 import funcions_absorbcio as fa
@@ -59,7 +59,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
     for i in range(N):
         P_l[i]=P_l[i]*I_0/(l0**2)
 
-    return P_l
+    return P_l, S_prima, L
 
 def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, P_l):
     P_l2=np.zeros(N-1)
@@ -100,7 +100,7 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
             Q=fl.quof_fase_lluna(v_sol, v_lluna)
-            deca, echo, K=fa.absorcio(r, v_sc, R_t+(2000/l0), y_atm, k_total)
+            deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
             P_l2[i]=(P_l*Q*K/I_0)*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
     for i in range(N-1):
         P_l2[i]=P_l2[i]*I_0/(l0**2)
