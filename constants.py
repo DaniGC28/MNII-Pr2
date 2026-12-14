@@ -31,7 +31,7 @@ theta_0=np.radians(42.46477584860007) #latitud
 refugi_lon = np.radians(1.7455967387680447)#longitud
 refugi_h = 2220/l0
 albedo=0.11
-R_casa=np.sqrt(1+np.tan(theta_0))*np.sqrt((1/R_e)**2 + (np.tan(theta_0)/R_p)**2)
+R_casa=np.sqrt(1+np.tan(theta_0))/(np.sqrt((1/R_e)**2 + (np.tan(theta_0)/R_p)**2)*l0)
 
 # Constants rellevants per definir l'absorció atmosfèrica:
 
