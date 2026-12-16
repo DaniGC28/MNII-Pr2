@@ -1,6 +1,6 @@
 import numpy as np
 import astro
-from astro import t0, l0
+from constants import l0, t0, R_e, R_p, theta_0
 
 def extracció_de_dades(list, index):
     resposta=[]
@@ -34,7 +34,7 @@ def funció(x_1,y_1,z_1, x_3, y_3, z_3, cos_theta_0, R_t, I_0, g, N):
 
 
         v_5=np.array([x_1[i]-x_3, y_1[i]-y_3, z_1[i]-z_3])
-        v_perp=np.array([x_3, 0, z_3])
+        v_perp=np.array([np.cos(theta_0), 0, np.sin(theta_0)])
         vector_n=np.array([(x_3*np.cos(g)+z_3*np.sin(g)),0,  -x_3*np.sin(g)+z_3*np.cos(g)])
         condició_1= np.sqrt((R_t**2-y_1[i]**2-z_1[i]**2+np.sqrt((y_1[i]**2+z_1[i]**2-R_t**2)**2+4*(y_1[i]**2)))/2)
         condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(vector_n)*np.linalg.norm(v_5))
@@ -79,9 +79,10 @@ z_1=extracció_de_dades(s_hist, 2)
 # z_2=[]
 
 #Posem les dades de la posició de la cabanya
-x_3=R_t*np.cos(theta_0)
+x_3=R_e / np.sqrt(1 + R_p**2/R_e**2 * np.tan(theta_0)**2) 
 y_3=0
-z_3=R_t*np.sin(theta_0)
+z_3=R_p**2/R_e**2 * x_3 * np.tan(theta_0)
+
 
 #Altres dades: Nombre de particions:
 N=len(x_1)

@@ -1,6 +1,6 @@
 import numpy as np
 import astro
-from constants import l0, t0, theta_0, I, I_0, R_t, R_l, R_casa, refugi_h
+from constants import l0, t0, theta_0, I, I_0, R_t, R_l, R_casa, refugi_h, R_e, R_p
 import funció_rajos_sol as frs
 import funció_rajos_lluna as frl
 import funcions_lluna as fl
@@ -30,9 +30,9 @@ x_2=extracció_de_dades(l_hist, 0)
 y_2=extracció_de_dades(l_hist, 1)
 z_2=extracció_de_dades(l_hist, 2)
 
-x_3= R_casa*np.cos(theta_0)
+x_3=R_e / np.sqrt(1 + R_p**2/R_e**2 * np.tan(theta_0)**2) 
 y_3=0
-z_3=R_casa*np.cos(theta_0)
+z_3=R_p**2/R_e**2 * x_3 * np.tan(theta_0)
 
 
 N=len(x_1)
