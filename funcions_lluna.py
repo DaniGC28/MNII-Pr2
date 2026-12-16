@@ -75,8 +75,9 @@ def clausules_lluna(v_terra_lluna,v_terra_sol,v_s_prima_final,v_casa,radi_lluna,
         unitari_s_prima_casa[i] = v_s_prima_casa[i]/norma_v_s_prima_casa
     n_punts_recta = np.linspace(0,norma_v_s_prima_casa,N_punts_en_recta_s_prima_casa)
     u=np.ones(len(n_punts_recta))
-    C = 2/norma_v_s_prima_casa       # Constant de pronunciació
-    for i in range(len(u)): u[i]=norma_v_s_prima_casa*np.exp(n_punts_recta[i]*C)
+    # u(x) = log(D*x + 1)*L/(log(DL+1))
+    D = 10E4       # Constant de pronunciació
+    for i in range(len(u)): u[i]=norma_v_s_prima_casa*np.log(D*n_punts_recta[i] + 1)/((D*norma_v_s_prima_casa + 1))
     Clausula_2 = False  # Començem dient que no atravessa la terra fins trobar el contrari.
     for i in range(len(n_punts_recta)):
         punt_estudi = [0,0,0]
