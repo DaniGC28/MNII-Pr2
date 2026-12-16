@@ -15,11 +15,11 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         L_1, L_2=fl.punt_L_1(x_1[i], y_1[i], z_1[i], x_2[i], y_2[i], z_2[i], S_prima[i][0], S_prima[i][1], S_prima[i][2], R_l)
         dist_1= np.linalg.norm(r-L_1)
         dist_2= np.linalg.norm(r-L_2)
-        b1=True
+        b_1=True
         if dist_1>dist_2:
-            b1=False
+            b_1=False
             L[i]=L_2
-        if b1: L[i]=L_1
+        if b_1: L[i]=L_1
 
         
         d=np.sqrt(((x_1[i]-x_2[i])**2)+((y_1[i]-y_2[i])**2)+((z_1[i]-z_2[i])**2))
@@ -83,7 +83,7 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         #Delta 2
         v_21=np.array([(L[i][0]*(cos_theta_0/cos_theta_1)), (L[i][1]*(cos_theta_0/cos_theta_1)), 0])
         v_23=np.array([x_3, 0, 0])
-        v_22=np.array([(L[i][0]*cos_theta_0/cos_theta_1-x_3),(L[i][i]*cos_theta_0/cos_theta_1),0])
+        v_22=np.array([(L[i][0]*cos_theta_0/cos_theta_1-x_3),(L[i][1]*cos_theta_0/cos_theta_1),0])
         epsilon_2=np.arccos((np.dot(v_23, v_22))/(np.linalg.norm(v_23)*np.linalg.norm(v_22)))
         delta_2=(np.pi/2)-epsilon_2
 
@@ -94,14 +94,14 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(vector_n)*np.linalg.norm(v_5))
         condició_3=(np.dot(v_5, v_perp))/(np.linalg.norm(v_perp)*np.linalg.norm(v_5))
 
-        clàusula_1, clàusula_2= fl.clausules_lluna(v_lluna,v_sol,S_prima[i],r,R_l,R_t,10**4)
+        clàusula_1, clàusula_2= fl.clausules_lluna(v_lluna,v_sol,S_prima[i],r,R_l,R_t,1000)
 
         if (L[i][0]>condició_1) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
             Q=fl.quof_fase_lluna(v_sol, v_lluna)
             deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
-            P_l2[i]=(P_l*Q*K/I_0)*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
+            P_l2[i]=(P_l[i]*Q*K/I_0)*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
     for i in range(N-1):
         P_l2[i]=P_l2[i]*I_0/(l0**2)
     return P_l2

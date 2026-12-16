@@ -48,7 +48,4 @@ P_l2=frl.funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N, g
 for i in range(N-1):
     P[i]+=P_s[i] + P_l2[i]
 
-for p in P:
-    fitxer.write(str(p) + ";")
-
-fitxer.close()
+np.savetxt("Potencia.csv", P, delimiter=";")
