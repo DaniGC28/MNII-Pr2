@@ -41,11 +41,23 @@ if len(x_1)!=len(x_2):
     exit()
 
 P=np.zeros(N-1)
-P_s=frs.rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N)
-P_l1, S_prima, L=frl.funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N)
-P_l2=frl.funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N, gamma, P_l1)
+P_s, llista_2, llista_k_1=frs.rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N)
+P_l1, S_prima, L, llista_3=frl.funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N)
+P_l2, llista_4, llista_k_2=frl.funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N, gamma, P_l1)
 
+for k in range(len(llista_2)):
+    if llista_2[k]==1:
+        print(f"Error: en instant {k} la potència del sol és negativa")
+    if llista_3[k]==1:
+        print(f"Error: en instant {k} la potència 1 de la lluna és negativa")
+    if llista_3[k]==1:
+        print(f"Error: en instant {k} la potència 2 de la lluna és negativa")
 for i in range(N-1):
-    P[i]+=P_s[i] + P_l2[i]
+    P[i]=P_s[i] + P_l2[i]
 
+for k in range(len(llista_k_1)):
+    if llista_k_1[k]==0:
+        print(f"Error: en instant {k} la K és zero en la llista sol.")
+    if llista_k_2[k]==1:
+        print(f"Error: en instant {k} la K és zero en la llista lluna")
 np.savetxt("Potencia.csv", P, delimiter=";")
