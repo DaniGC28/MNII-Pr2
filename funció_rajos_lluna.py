@@ -37,7 +37,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         #Delta 2
         v_21=np.array([((x_1[i]-x_2[i])*(cos_theta_3/cos_theta_4)), ((y_1[i]-y_2[i])*(cos_theta_3/cos_theta_4)), 0])
         v_23=np.array([L[i][0]-x_2[i], L[i][1]-y_2[i], 0])
-        v_22=np.array([(x_1[i]*cos_theta_3/cos_theta_4-x_3),(y_1[i]*cos_theta_3/cos_theta_4),0])
+        v_22=np.array([((x_1[i]*cos_theta_3/cos_theta_4)-x_3),(y_1[i]*cos_theta_3/cos_theta_4),0])
         epsilon_2=np.arccos((np.dot(v_23, v_22))/(np.linalg.norm(v_23)*np.linalg.norm(v_22)))
         delta_2=(np.pi/2)-epsilon_2
 
@@ -57,7 +57,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         if ((x_1[i]-x_2[i])*L[i][0]>=0) and (condició_3>0):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
-            P_l[i]=albedo*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1)*((np.tan(theta_0)*np.cos(0))+np.sin(0))
+            P_l[i]=albedo*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1)*((np.tan(theta_3)))
             if P_l[i]<0:
                 llista_3[i]=1
 
@@ -69,6 +69,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
 def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, P_l):
     P_l2=np.zeros(N-1)
     cos_theta_0 = np.cos(theta_0)
+    comptador_4=0
     for i in range(N-1):
         v_sol=np.array([x_1[i], y_1[i], z_1[i]])
         v_lluna=np.array([x_2[i], y_2[i], z_2[i]])
@@ -104,7 +105,7 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         llista_4=np.zeros(N)
         llista_k_2=np.ones(N)
         # if (L[i][0]>0) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
-        if (L[i][0]>0) and (condició_2>0):
+        if (L[i][0]>0) and (condició_2>0) and (P_l[i]!=0):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
             Q=fl.quof_fase_lluna(v_sol, v_lluna)
@@ -112,8 +113,9 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
             K=1
             llista_k_2[i]=K
             P_l2[i]=(P_l[i]*Q*K/I_0)*(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
+            comptador_4+=1
             if P_l2[i]<0:
                 llista_4[i]=1
     for i in range(N-1):
         P_l2[i]=P_l2[i]*I_0/(l0**2)
-    return P_l2, llista_4, llista_k_2
+    return P_l2, llista_4, llista_k_2, comptador_4
