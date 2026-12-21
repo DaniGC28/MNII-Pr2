@@ -80,9 +80,10 @@ for i in range(N-1):
         # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
         P[i]=(2/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
 
-# P=frs.rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N)
-for p in P:
-    p=p*I_0/(l0**2)
-    fitxer.write(str(p) + ';')
+P, deca, echo, comptador=frs.rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N)
+# for p in P:
+#     # p=p*I_0/(l0**2)
+#     fitxer.write(str(p) + ';')
 
-# np.savetxt("Resultats_rajos_sol.csv", P.reshape(1, -1), delimiter=";")
+print(comptador/N, comptador, N)
+np.savetxt("Resultats_rajos_sol.csv", P.reshape(1, -1), delimiter=";")
