@@ -107,7 +107,7 @@ def rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N):
             deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
             K=1
             llista_k_1[i]=K
-            P_s[i]+=(2*K/(d**2))*np.sin(delta_2)*np.sin(delta_1+gamma)*((np.tan(theta_0)*np.cos(gamma))+np.sin(gamma))
+            P_s[i]+=(K/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
             if P_s[i]<0:
                 llista_2[i]=1
             comptador_2+=1
