@@ -1,6 +1,7 @@
 import numpy as np
 import astro
 from constants import l0, t0, R_e, R_p, theta_0
+import funció_rajos_sol as frs
 
 def extracció_de_dades(list, index):
     resposta=[]
@@ -33,18 +34,21 @@ def funció(x_1,y_1,z_1, x_3, y_3, z_3, cos_theta_0, R_t, I_0, g, N):
         delta_2=(np.pi/2)-epsilon_2
 
 
-        v_5=np.array([x_1[i]-x_3, y_1[i]-y_3, z_1[i]-z_3])
+        v_5=np.array([x_1[i]- x_3, y_1[i]- y_3, z_1[i]-z_3])
         v_perp=np.array([np.cos(theta_0), 0, np.sin(theta_0)])
-        vector_n=np.array([(x_3*np.cos(g)+z_3*np.sin(g)),0,  -x_3*np.sin(g)+z_3*np.cos(g)])
-        condició_1= np.sqrt((R_t**2-y_1[i]**2-z_1[i]**2+np.sqrt((y_1[i]**2+z_1[i]**2-R_t**2)**2+4*(y_1[i]**2)))/2)
-        condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(vector_n)*np.linalg.norm(v_5))
-        condició_3=(np.dot(v_5, v_perp))/(np.linalg.norm(v_perp)*np.linalg.norm(v_5))
-        if (x_1[i]>condició_1) and (condició_2>0) and (condició_3>0):
+        alfa=np.arccos(np.dot(v_5, v_perp)/(np.linalg.norm(v_5)*np.linalg.norm(v_perp)))
+        v_s=np.array([np.sin(theta_0), 0, -np.cos(theta_0)])
+        tau=np.arccos(np.dot(v_5, v_s)/(np.linalg.norm(v_s)*np.linalg.norm(v_5)))
+        condició_1= frs.mapa(alfa, tau)
+        vector_n=np.array([(np.cos(g)*v_perp[0])+(np.sin(g)*v_perp[2]),0,  -(np.sin(g)*v_perp[0])+(np.cos(g)*v_perp[2])])
+        condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(v_5)*np.linalg.norm(vector_n))
+        
+        
+        if (x_1[i]>0) and (condició_1) and (condició_2>0):
             #Potència
-            dP[i]=(2*np.sin(delta_2)*((np.sin(delta_1+g)*(np.cos(g)-(np.tan(theta_0)*np.sin(g))))
-                                      +((np.tan(theta_0)*np.cos(g) + np.sin(g))*np.cos(delta_1+g))))/(d**2)
+            dP[i]=((np.cos(epsilon_2))**2)*np.cos(delta_1+g)*np.sin(delta_1+g)/(np.pi*(d**2))
 
-            d2P[i]= (-4/(d**2))*np.sin(delta_2)*np.sin(delta_1+g)*((np.tan(theta_0)*np.cos(g))+np.sin(g))
+            d2P[i]= (1/(d**2))*((np.cos(epsilon_2))**2)*(np.cos(2*(delta_1+g)))
         # d2P[i]=-2*np.cos(delta_1-g)*np.sin(delta_2)/(d**2)
         
     for p in range(N-1):
