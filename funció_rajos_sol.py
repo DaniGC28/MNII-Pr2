@@ -96,7 +96,7 @@ def rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N):
         v_s=np.array([np.sin(theta_0), 0, -np.cos(theta_0)])
         tau=np.arccos(np.dot(v_5, v_s)/(np.linalg.norm(v_s)*np.linalg.norm(v_5)))
         condició_1= mapa(alfa, tau)
-        vector_n=np.array([(np.cos(gamma)*v_perp[0])-(np.sin(gamma)*v_perp[2]),0,  (np.sin(gamma)*v_perp[0])+(np.cos(gamma)*v_perp[2])])
+        vector_n=np.array([(np.cos(gamma)*v_perp[0])+(np.sin(gamma)*v_perp[2]),0,  -(np.sin(gamma)*v_perp[0])+(np.cos(gamma)*v_perp[2])])
         condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(v_5)*np.linalg.norm(vector_n))
         
         llista_2=np.zeros(N)
