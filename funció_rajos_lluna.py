@@ -8,6 +8,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
     S_prima= [np.ones(3) for _ in range(N)]
     P_l=np.zeros(N)
     L=[np.ones(3) for _ in range(N)]
+    comptador_3=0
     for i in range (N):
         v_sol=np.array([x_1[i], y_1[i], z_1[i]])
         v_lluna=np.array([x_2[i], y_2[i], z_2[i]])
@@ -26,11 +27,12 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         cos_theta_3=(np.sqrt(((L[i][0]-x_2[i])**2)+ ((L[i][1]-y_2[i])**2)))/(np.sqrt(((L[i][0]-x_2[i])**2)+ ((L[i][1]-y_2[i])**2)+ ((L[i][2]-z_2[i])**2)))
         theta_3=np.arccos(cos_theta_3)
         cos_theta_4=(np.sqrt(((x_1[i]-x_2[i])**2)+ ((y_1[i]-y_2[i])**2)))/(np.sqrt(((x_1[i]-x_2[i])**2)+ ((y_1[i]-y_2[i])**2)+ ((z_1[i]-z_2[i])**2)))
+        
         #Delta 1
         phi_1=np.arctan((y_1[i]-y_2[i])/(x_1[i]-x_2[i]))
         phi_2=np.arctan((L[i][1]-y_2[i])/(L[i][0]-x_2[i]))
-        v_11=np.array([((y_1[i])/np.sin(phi_1))-x_2[i], 0, (z_1[i]-z_2[i])])
-        v_13=np.array([(L[i][1])/np.sin(phi_2)-x_2[i], 0, L[i][2]-z_2[i]])
+        v_11=np.array([(y_1[i]/np.sin(phi_1))-x_2[i], 0, (z_1[i]-z_2[i])])
+        v_13=np.array([(L[i][1]/np.sin(phi_2))-x_2[i], 0, L[i][2]-z_2[i]])
         v_12=v_11-v_13
         # v_12=np.array([(y_1[i]/np.sin(phi))-x_3, 0, z_1[i]-z_3])
         epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
@@ -61,23 +63,23 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         # v_s=np.array([L[i][0], L[i][1], L[i][2]])
         # tau=np.arccos(np.dot(v_5, v_s)/(np.linalg.norm(v_s)*np.linalg.norm(v_5)))
         # condició_1= frs.mapa(alfa, tau)
-        vector_n=np.array([(np.cos(0)*v_perp[0])+(np.sin(0)*v_perp[2]),0,  -(np.sin(0)*v_perp[0])+(np.cos(0)*v_perp[2])])
-        condició_2=np.arctan2(np.linalg.norm(np.cross(v_5, vector_n)), np.dot(v_5, vector_n))
+        # vector_n=np.array([(np.cos(0)*v_perp[0])+(np.sin(0)*v_perp[2]),0,  -(np.sin(0)*v_perp[0])+(np.cos(0)*v_perp[2])])
+        angle_perp=np.arctan2(np.linalg.norm(np.cross(v_5, v_perp)), np.dot(v_5, v_perp))
+        condició_2=True
+        if (angle_perp>(np.pi/2)) or (angle_perp<(-np.pi/2)):
+            condició_2=False
         # condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(v_5)*np.linalg.norm(vector_n))
 
         # if ((x_1[i]-x_2[i])>0) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
         # if ((x_1[i]-x_2[i])*L[i][0]>=0)and (condició_3>0):
-        if ((x_1[i]-x_2[i])*L[i][0]>=0) and (condició_2>0):
+        if ((x_1[i]-x_2[i])>=0) and (condició_2):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
             P_l[i]+=(albedo/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1))**2)
             if P_l[i]<0:
                 llista_3[i]=1
-
-    for i in range(N):
-        P_l[i]=P_l[i]*I_0/(l0**2)
-
-    return P_l, S_prima, L, llista_3
+            comptador_3+=1
+    return P_l, S_prima, L, llista_3, comptador_3
 
 def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, P_l):
     P_l2=np.zeros(N-1)
@@ -128,14 +130,13 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         llista_4=np.zeros(N)
         llista_k_2=np.ones(N)
         # if (L[i][0]>0) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
-        if (L[i][0]>0) and (condició_2>0) and (P_l[i]!=0):
+        if (L[i][0]>0) and (condició_1) and (condició_2>0) and (P_l[i]!=0):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
             Q=fl.quof_fase_lluna(v_sol, v_lluna)
-            # deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
-            K=1
+            deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
             llista_k_2[i]=K
-            P_l[i]+=(P_l[i]*Q*K/(I_0*2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
+            P_l[i]+=(P_l[i]*Q*K/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
             comptador_4+=1
             if P_l2[i]<0:
                 llista_4[i]=1

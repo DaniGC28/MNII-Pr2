@@ -42,7 +42,7 @@ if len(x_1)!=len(x_2):
 
 P=np.zeros(N-1)
 P_s, llista_2, llista_k_1, comptador_2=frs.rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N)
-P_l1, S_prima, L, llista_3=frl.funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N)
+P_l1, S_prima, L, llista_3, comptador_3=frl.funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N)
 P_l2, llista_4, llista_k_2, comptador_4=frl.funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N, gamma, P_l1)
 
 for k in range(len(llista_2)):
@@ -56,6 +56,7 @@ for i in range(N-1):
     P[i]=P_s[i] + P_l2[i]
 np.savetxt("Potencia_sol.csv", P_s, delimiter=";")
 np.savetxt("Potencia_lluna.csv", P_l2, delimiter=";")
+print(comptador_3/N, comptador_3, N)
 print(comptador_4)
 
 for k in range(len(llista_k_1)):
