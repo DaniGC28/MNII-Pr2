@@ -14,14 +14,14 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         v_lluna=np.array([x_2[i], y_2[i], z_2[i]])
         r=np.array([x_3, y_3, z_3])
         S_prima[i][0], S_prima[i][1], S_prima[i][2]=fl.vector_s_prima(v_sol, v_lluna, R_l)
-        L_1, L_2=fl.punt_L_1(x_1[i], y_1[i], z_1[i], x_2[i], y_2[i], z_2[i], S_prima[i][0], S_prima[i][1], S_prima[i][2], R_l)
-        dist_1= np.linalg.norm(r-L_1)
-        dist_2= np.linalg.norm(r-L_2)
-        b_1=True
-        if dist_1>dist_2:
-            b_1=False
-            L[i]=L_2
-        if b_1: L[i]=L_1
+        L[i]=fl.punt_L_1(x_1[i], y_1[i], z_1[i], x_2[i], y_2[i], z_2[i], S_prima[i][0], S_prima[i][1], S_prima[i][2], R_l)
+        # dist_1= np.linalg.norm(r-L_1) + np.linalg.norm(v_sol-L_1)
+        # dist_2= np.linalg.norm(r-L_2) + np.linalg.norm(v_sol-L_2)
+        # b_1=True
+        # if dist_1>dist_2:
+        #     b_1=False
+        #     L[i]=L_2
+        # if b_1: L[i]=L_1
         
         d=np.sqrt(((x_1[i]-L[i][0])**2)+((y_1[i]-L[i][1])**2)+((z_1[i]-L[i][2])**2))
         cos_theta_3=(np.sqrt(((L[i][0]-x_2[i])**2)+ ((L[i][1]-y_2[i])**2)))/(np.sqrt(((L[i][0]-x_2[i])**2)+ ((L[i][1]-y_2[i])**2)+ ((L[i][2]-z_2[i])**2)))
@@ -72,7 +72,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
 
         # if ((x_1[i]-x_2[i])>0) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
         # if ((x_1[i]-x_2[i])*L[i][0]>=0)and (condició_3>0):
-        if ((x_1[i]-x_2[i])>=0) and (condició_2):
+        if (condició_2):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
             P_l[i]+=(albedo/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1))**2)
@@ -85,6 +85,7 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
     P_l2=np.zeros(N-1)
     cos_theta_0 = np.cos(theta_0)
     comptador_4=0
+    comptador_5=[0, np.zeros(N-1)]
     for i in range(N-1):
         v_sol=np.array([x_1[i], y_1[i], z_1[i]])
         v_lluna=np.array([x_2[i], y_2[i], z_2[i]])
@@ -136,10 +137,13 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
             Q=fl.quof_fase_lluna(v_sol, v_lluna)
             deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
             llista_k_2[i]=K
-            P_l[i]+=(P_l[i]*Q*K/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
+            if (Q==0) or (K==0):
+                comptador_5[0]+=1
+                comptador_5[1][i]=i
+            P_l2[i]+=(P_l[i]*Q*K/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
             comptador_4+=1
             if P_l2[i]<0:
                 llista_4[i]=1
     for i in range(N-1):
-        P_l2[i]=P_l2[i]*I_0/(l0**2)
-    return P_l2, llista_4, llista_k_2, comptador_4
+        P_l2[i]=P_l2[i]*I_0/(l0**4)
+    return P_l2, llista_4, llista_k_2, comptador_4, comptador_5

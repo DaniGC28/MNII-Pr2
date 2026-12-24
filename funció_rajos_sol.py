@@ -45,8 +45,10 @@ var_phi_5=np.arctan(500/(5.5E3))
 phi_prima.append(phi_9); phi_prima.append(phi_10)
 var_phi_prima.append(var_phi_5)
 
+temp=[]
 for p in var_phi_prima:
-    p=(np.pi/2)-p
+    temp.append((np.pi/2)-p)
+var_phi_prima=temp.copy()
 
 angle_màxim=(np.pi/2)+np.arctan(1500/(50E3)) #Hem aproximat, segons Google Earth, que l'oritzó està marcat a 50 km a la rodona, si no hi ha muntanyes
 
