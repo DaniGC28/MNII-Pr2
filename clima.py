@@ -29,9 +29,10 @@ def simulacio_nuvols(rad, h=hour, anys_a_simular=1):
     escenaris = {any_: grup.set_index("time")["f"] for any_, grup in nuvols.groupby(nuvols["time"].dt.year)}
 
     data_inici = pd.Timestamp("2027-01-01 00:00:00")
-    hores = []
-    for i in range(len(rad)):
-        hores.append(data_inici + pd.to_timedelta(np.floor(i*h/hour), unit="h"))
+
+    t_hores = np.floor(np.arange(len(rad)) * h / hour + 1e-6)
+    t_hores = t_hores % 8760      
+    hores = pd.Timestamp("2027-01-01") + pd.to_timedelta(t_hores, unit="h")
 
     resultats = {}
     for any, f in escenaris.items():
@@ -54,6 +55,7 @@ def simulacio_nuvols(rad, h=hour, anys_a_simular=1):
 
 if __name__ == "__main__":
     print("running from file")
-    rad = np.random.randint(0, 21, size=365*24)
+    potencia = np.loadtxt("Potencia.csv", delimiter=";")
 
-    simulacio_nuvols(rad, anys_a_simular=15)
+    resultat = simulacio_nuvols(potencia, anys_a_simular=15)
+    print(resultat)

@@ -305,8 +305,9 @@ if __name__ == "__main__":
     R_hist = RK4(h=H)
     print("MN done")
 
-    
-    #comprovacions(s_hist, l_hist, R_hist, h=H)
+
+    s_hist, l_hist = canviMarcSolTerra(R_hist, h=H)
+    comprovacions(s_hist, l_hist, R_hist, h=H)
 
 
     
