@@ -70,7 +70,7 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
             condició_2=False
         # condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(v_5)*np.linalg.norm(vector_n))
         q=-(v_5[0]*L[i][0]+v_5[1]*L[i][1]+v_5[2]*L[i][2])/(v_5[0]**2+(v_5[1]**2)+ (v_5[2]**2))
-        D=np.linalg.norm(L[i]-q*v_5)
+        D=np.linalg.norm(L[i]+q*v_5)
 
         # if ((x_1[i]-x_2[i])>0) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
         # if ((x_1[i]-x_2[i])*L[i][0]>=0)and (condició_3>0):
