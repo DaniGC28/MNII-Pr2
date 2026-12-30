@@ -69,10 +69,12 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         if (angle_perp>(np.pi/2)) or (angle_perp<(-np.pi/2)):
             condició_2=False
         # condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(v_5)*np.linalg.norm(vector_n))
+        q=-(v_5[0]*L[i][0]+v_5[1]*L[i][1]+v_5[2]*L[i][2])/(v_5[0]**2+(v_5[1]**2)+ (v_5[2]**2))
+        D=np.linalg.norm(L[i]-q*v_5)
 
         # if ((x_1[i]-x_2[i])>0) and (condició_2>0) and (condició_3>0) and (not clàusula_1) and (not clàusula_2):
         # if ((x_1[i]-x_2[i])*L[i][0]>=0)and (condició_3>0):
-        if (condició_2):
+        if (condició_2) and (D>R_t):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
             P_l[i]+=(albedo/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1))**2)
@@ -126,7 +128,7 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         condició_1= frs.mapa(alfa, tau)
         vector_n=np.array([(np.cos(gamma)*v_perp[0])+(np.sin(gamma)*v_perp[2]),0,  -(np.sin(gamma)*v_perp[0])+(np.cos(gamma)*v_perp[2])])
         condició_2=(np.dot(v_5, vector_n))/(np.linalg.norm(v_5)*np.linalg.norm(vector_n))
-
+        
 
         llista_4=np.zeros(N)
         llista_k_2=np.ones(N)
@@ -135,12 +137,14 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
             Q=fl.quof_fase_lluna(v_sol, v_lluna)
-            deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
-            llista_k_2[i]=K
-            if (Q==0) or (K==0):
+            # deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
+            # llista_k_2[i]=K
+            # if (Q==0) or (K==0):
+            if (Q==0):
                 comptador_5[0]+=1
                 comptador_5[1][i]=i
-            P_l2[i]+=(P_l[i]*Q*K/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
+            # P_l2[i]+=(P_l[i]*Q*K/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
+            P_l2[i]+=(P_l[i]*Q/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
             comptador_4+=1
             if P_l2[i]<0:
                 llista_4[i]=1
