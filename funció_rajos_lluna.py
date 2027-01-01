@@ -31,11 +31,12 @@ def funció_1(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, N):
         #Delta 1
         phi_1=np.arctan((y_1[i]-y_2[i])/(x_1[i]-x_2[i]))
         phi_2=np.arctan((L[i][1]-y_2[i])/(L[i][0]-x_2[i]))
-        v_11=np.array([(y_1[i]/np.sin(phi_1))-x_2[i], 0, (z_1[i]-z_2[i])])
-        v_13=np.array([(L[i][1]/np.sin(phi_2))-x_2[i], 0, L[i][2]-z_2[i]])
+        v_11=np.array([((y_1[i]-y_2[i])/np.sin(phi_1))*np.cos(phi_2), ((y_1[i]-y_2[i])/np.sin(phi_1))*np.sin(phi_2), (z_1[i]-z_2[i])])
+        v_13=np.array([L[i][0]-x_2[i], L[i][1]-y_2[i], L[i][2]-z_2[i]])
         v_12=v_11-v_13
         # v_12=np.array([(y_1[i]/np.sin(phi))-x_3, 0, z_1[i]-z_3])
-        epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
+        # epsilon_1=np.arccos((np.dot(v_13, v_12))/(np.linalg.norm(v_13)*np.linalg.norm(v_12)))
+        epsilon_1=np.arctan2(np.linalg.norm(np.cross(v_13,v_12)), np.dot(v_13, v_12))
         delta_1=(np.pi/2)-epsilon_1
 
         #Delta 2
@@ -136,15 +137,15 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         if (L[i][0]>0) and (condició_1) and (condició_2>0) and (P_l[i]!=0):
             #Potència
             # P[i]=(2*np.cos(delta_1-gamma)*np.sin(delta_2))/(d**2)
-            Q=fl.quof_fase_lluna(v_sol, v_lluna)
-            # deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
+            # Q=fl.quof_fase_lluna(v_sol, v_lluna)
+            deca, echo, K=fa.absorcio(r, v_sc, R_t+refugi_h, y_atm, k_total)
             # llista_k_2[i]=K
             # if (Q==0) or (K==0):
-            if (Q==0):
+            if (K==0):
                 comptador_5[0]+=1
                 comptador_5[1][i]=i
             # P_l2[i]+=(P_l[i]*Q*K/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
-            P_l2[i]+=(P_l[i]*Q/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
+            P_l2[i]+=(P_l[i]*K/(2*np.pi*(d**2)))*((np.cos(epsilon_2))**2)*((np.sin(delta_1+gamma))**2)
             comptador_4+=1
             if P_l2[i]<0:
                 llista_4[i]=1
