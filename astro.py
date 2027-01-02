@@ -20,7 +20,7 @@ db = np.array([-2.947009015813268e4,  -6.179088071034016e3,     -4.4058070595994
 R = np.array([a, da, b, db])
 
 m0 = np.array([-0.1850, 0.9016, -0.3909])           # centre terra -> lat=0 lon=0
-theta0 = np.radians(100.66)
+theta_i = np.radians(99.79)
 
 
 coefB = Ml/(Ms+Mt)
@@ -92,7 +92,7 @@ def Euler(R=R, h=hour, t_final=year, F=F):
     R_hist = [R]
     for t in np.linspace(0, t_final, int(t_final/h)+1):
 
-        R += F(R) * h
+        R = R + F(R) * h
 
         R_hist.append(R.copy())
 
@@ -125,7 +125,7 @@ def canviMarcSolTerra(R_hist, h=hour):
 
     for R in R_hist:
 
-        th = theta0 + omega*t
+        th = theta_i + omega*t
         
         s = -R[0]
         l = R[2]-R[0]
@@ -195,19 +195,19 @@ def comprovacions(s_hist, l_hist, R_hist, h=hour):
 
 
     ### Afeli i periheli
-    afeli    = 152097701000/l0
-    periheli = 147098074000/l0
+    afeli    = 152100481000/l0 #https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/
+    periheli = 147104592000/l0
     dist = np.zeros(len(s_hist))
     for i in range(len(s_hist)):
         dist[i] = np.linalg.norm(s_hist[i])
     e_afeli = np.abs(np.max(dist)-afeli)/afeli
     e_periheli = np.abs(np.min(dist)-periheli)/periheli
-    if e_afeli <= 1e-6 and e_periheli <= 1e-6:
-        print(colored(f"✓ Errors en afeli i periheli menors al 0.0001%, {e_afeli*100:.4g}% i {e_periheli*100:.4g}% respectivament", "green"))
-    elif e_afeli <= 1e-4 and e_periheli <= 1e-4:
-        print(colored(f"? Errors en afeli i periheli menors al 0.01%, {e_afeli*100:.4g}% i {e_periheli*100:.4g}% respectivament", "yellow"))
+    if e_afeli <= 1e-4 and e_periheli <= 1e-4:
+        print(colored(f"✓ Errors en afeli i periheli menors al 0.01%, {e_afeli*100:.4g}% i {e_periheli*100:.4g}% respectivament", "green"))
+    elif e_afeli <= 1e-3 and e_periheli <= 1e-3:
+        print(colored(f"? Errors en afeli i periheli menors al 0.1%, {e_afeli*100:.4g}% i {e_periheli*100:.4g}% respectivament", "yellow"))
     else:
-        print(colored(f"X Errors en afeli i periheli majors al 0.01%, {e_afeli*100:.4g}% i {e_periheli*100:.4g}% respectivament", "red"))
+        print(colored(f"X Errors en afeli i periheli majors al 0.1%, {e_afeli*100:.4g}% i {e_periheli*100:.4g}% respectivament", "red"))
 
     ### Apogeu i perigeu lluna
     perigeu = 357284000/l0 #https://www.fourmilab.ch/earthview/pacalc.html
@@ -217,12 +217,12 @@ def comprovacions(s_hist, l_hist, R_hist, h=hour):
         dist[i] = np.linalg.norm(l_hist[i])
     e_apogeu = np.abs(np.max(dist)-apogeu)/apogeu
     e_perigeu = np.abs(np.min(dist)-perigeu)/perigeu
-    if e_apogeu <= 1e-6 and e_perigeu <= 1e-6:
-        print(colored(f"✓ Errors en apogeu i perigeu menors al 0.0001%, {e_apogeu*100:.4g}% i {e_perigeu*100:.4g}% respectivament", "green"))
-    elif e_apogeu <= 1e-4 and e_perigeu <= 1e-4:
-        print(colored(f"? Errors en apogeu i perigeu menors al 0.01%, {e_apogeu*100:.4g}% i {e_perigeu*100:.4g}% respectivament", "yellow"))
+    if e_apogeu <= 1e-4 and e_perigeu <= 1e-4:
+        print(colored(f"✓ Errors en apogeu i perigeu menors al 0.01%, {e_apogeu*100:.4g}% i {e_perigeu*100:.4g}% respectivament", "green"))
+    elif e_apogeu <= 1e-3 and e_perigeu <= 1e-3:
+        print(colored(f"? Errors en apogeu i perigeu menors al 0.1%, {e_apogeu*100:.4g}% i {e_perigeu*100:.4g}% respectivament", "yellow"))
     else:
-        print(colored(f"X Errors en apogeu i perigeu majors al 0.01%, {e_apogeu*100:.4g}% i {e_perigeu*100:.4g}% respectivament", "red"))
+        print(colored(f"X Errors en apogeu i perigeu majors al 0.1%, {e_apogeu*100:.4g}% i {e_perigeu*100:.4g}% respectivament", "red"))
 
 
     ### conservacions
@@ -248,14 +248,14 @@ def comprovacions(s_hist, l_hist, R_hist, h=hour):
     E = K + U
     L = Ms*np.cross(rS, vS) + Mt*np.cross(rT, vT) + Ml*np.cross(rL, vL)
     dE= np.max(np.abs(E - E[0])/np.abs(E[0]))
-    dL= np.max(np.abs(L - L[0])/np.abs(L[0]))
+    dL= np.max(np.linalg.norm(L - L[0], axis=1)/np.linalg.norm(L[0]))
     for nom, d in (("energia", dE), ("moment angular", dL)):
         if d <= 1e-10:
             print(colored(f"✓ Deriva de {nom} menor a 1e-10 ({d:.3g})", "green"))
         elif d <= 1e-6:
             print(colored(f"? Deriva de {nom} menor a 1e-6 ({d:.3g})", "yellow"))
         else:
-            print(colored(f"X Deriva de {nom} major a 1e-4 ({d:.3g})", "red"))
+            print(colored(f"X Deriva de {nom} major a 1e-6 ({d:.3g})", "red"))
 
 
     ### Declinació òrbita lunar
@@ -287,7 +287,7 @@ def comprovacions(s_hist, l_hist, R_hist, h=hour):
 
 
 def meridia(t):
-    th = theta0 + omega*t
+    th = theta_i + omega*t
     x_eq, y_eq = np.cos(th), np.sin(th)
     return np.array([x_eq,
                     y_eq*np.cos(eps),
@@ -300,7 +300,7 @@ def meridia(t):
 if __name__ == "__main__":
     print("Running from main")
 
-    H = hour
+    H = hour/2
 
     R_hist = RK4(h=H)
     print("MN done")

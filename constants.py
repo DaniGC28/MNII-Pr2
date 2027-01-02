@@ -31,7 +31,7 @@ theta_0=np.radians(42.46477584860007) #latitud
 refugi_lon = np.radians(1.7455967387680447)#longitud
 refugi_h = 2220/l0
 albedo=0.11
-R_casa=np.sqrt(1+np.tan(theta_0))/(np.sqrt((1/R_e)**2 + (np.tan(theta_0)/R_p)**2)*l0)
+R_casa = np.sqrt(1 + np.tan(theta_0)**2) / np.sqrt((1/R_e)**2 + (np.tan(theta_0)/R_p)**2)
 
 # Constants rellevants per definir l'absorció atmosfèrica:
 
@@ -48,6 +48,6 @@ beta_O3 = 0.34E-6           # Ozó
 beta_r = 9.7E-6             # Factor per dispersió "per Rayleigh"
 beta_total = beta_a + beta_g + beta_NO2 + beta_O3 + beta_r + beta_w
 
-k_total = beta_total*lambda_mitja_solar/(4*np.pi)       # coeficient d'extinció efectiva per l'atmòsfera
+k_total = beta_total*y_atm*l0       # coeficient d'extinció efectiva per l'atmòsfera
 
 # Fonts d'informació de tot això en PDF corresponent.

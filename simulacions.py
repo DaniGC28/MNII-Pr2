@@ -182,7 +182,7 @@ def simMarcTerra(s_hist, l_hist, name, h=3600, speed=3600*24, fps=10, dpi=100, e
 
 
 # Simulació del cel
-def sim_cel(s_hist, l_hist, h=hour):
+def sim_cel(s_hist, l_hist, h=hour, fps=30, dpi=300):
     fig, ax = plt.subplots()
     #ax.set_theta_zero_location("S")   # tau = 0 és el sud
     #ax.set_theta_direction(-1)         # positiu cap a l'oest
@@ -264,8 +264,11 @@ def sim_cel(s_hist, l_hist, h=hour):
 
     ax.set_ylim(0, 90)
     ax.set_xlim(-180, 180)
-    animation = ani.FuncAnimation(fig=fig, func=update, frames=len(dies), interval=1000/30,
+    ax.set_xlabel("º Respecte el Sud")
+    ax.set_ylabel("º Respecte l'horitzó")
+    animation = ani.FuncAnimation(fig=fig, func=update, frames=len(dies), interval=1000/fps,
         blit=False)
+    animation.save("multimedia/cel.mp4", writer="ffmpeg", dpi=dpi, fps=30)
     plt.show()
 
 
