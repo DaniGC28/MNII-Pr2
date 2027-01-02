@@ -73,7 +73,7 @@ def rajos_sol(x_1, y_1, z_1, x_3, y_3, z_3, gamma, N):
     for i in range(N-1):
         cos_theta_1=(np.sqrt((x_1[i]**2)+ (y_1[i]**2)))/(np.sqrt((x_1[i]**2)+ (y_1[i]**2)+ (z_1[i]**2)))
         d=np.sqrt(((x_1[i]-x_3)**2)+((y_1[i]-y_3)**2)+((z_1[i]-z_3)**2))
-        v_sc=np.array([x_1[i]- x_3, y_1[i]- y_3, z_1[i]-z_3]) #sol casa
+        v_sc=np.array([-x_1[i]+ x_3, -y_1[i]+ y_3, -z_1[i]+z_3]) #vector de sol a casa
         r=np.array([x_3, y_3, z_3])
 
         #Delta 1

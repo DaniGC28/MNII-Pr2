@@ -49,5 +49,5 @@ beta_r = 9.7E-6             # Factor per dispersió "per Rayleigh"
 beta_total = beta_a + beta_g + beta_NO2 + beta_O3 + beta_r + beta_w
 
 k_total = beta_total*y_atm*l0       # coeficient d'extinció efectiva per l'atmòsfera
-k_total = 0     # Estic arreglant això. Poso = 0 perquè l'absorció no conti res per ara.
+
 # Fonts d'informació de tot això en PDF corresponent.

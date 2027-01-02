@@ -15,6 +15,7 @@ def absorcio(v_terra_casa,v_raig,R_t,y_atm,k_total):    # v_raig pot ser v_sol_c
     cos_z = np.dot(v_terra_casa,np.negative(v_raig))/(np.linalg.norm(v_terra_casa)*np.linalg.norm(v_raig))
     # Capa esfèrica amb y_atm eficaç:
     m_3 = np.sqrt(((R_t/y_atm)*cos_z)**2 + 2*(R_t/y_atm) + 1) - (R_t/y_atm)*cos_z
+    # print(m_3,k_total,m_3*k_total)
     absorcio_final = np.exp(-m_3*k_total)
     return 1,1,absorcio_final   # els dos primers 1 són "placeholders" fins que ho canviem tot en els altres codis
 

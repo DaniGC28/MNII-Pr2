@@ -93,7 +93,7 @@ def funció_2(x_1, y_1, z_1, x_2, y_2, z_2, x_3, y_3, z_3, L, S_prima, N,gamma, 
         v_sol=np.array([x_1[i], y_1[i], z_1[i]])
         v_lluna=np.array([x_2[i], y_2[i], z_2[i]])
         r=np.array([x_3, y_3, z_3])
-        v_sc =np.array([S_prima[i][0]-x_3, S_prima[i][1]- y_3, S_prima[i][2]- z_3])
+        v_sc =np.array([-S_prima[i][0]+x_3, -S_prima[i][1]+ y_3, -S_prima[i][2]+ z_3])  # vector de s' a casa
         cos_theta_1=(np.sqrt((L[i][0]**2)+ (L[i][1]**2)))/(np.sqrt((L[i][0]**2)+ (L[i][1]**2)+ (L[i][2]**2)))
         d=np.sqrt(((L[i][0]-x_3)**2)+((L[i][1]-y_3)**2)+((L[i][2]-z_3)**2))
 

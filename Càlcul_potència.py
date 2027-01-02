@@ -65,6 +65,8 @@ for i in range(1, N-1):
     if comptador_5[1][i]!=0:
         print(f"Error en el comptador 5, iteració {i}")
 
+print("P total=",sum(P),"(normalitzat)")
+
 for k in range(len(llista_k_1)):
     if llista_k_1[k]==0:
         print(f"Error: en instant {k} la K és zero en la llista sol.")
