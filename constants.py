@@ -39,7 +39,7 @@ y_atm = 7*1000/l0       # Altura de l'atmòsfera efectiva respecte l'altura de l
 
 lambda_mitja_solar = 550E-9 # en metres (no normalitzeu amb l0, ja que no cal per calcular les k efectives)
 
-# Coeficients d'extinció lineal (en metres^-1) (no normalitzeu amb l0, ja que no cal per calcular les k efectives)
+# Coeficients d'extinció lineal (en metres^-1) (es normalitza després en calcular k_total)
 beta_a = 12.5E-6            # Aerosols (fons net) 
 beta_g = 0                  # CO2 i O2
 beta_NO2 = 0.15E-6          # Diòxid de nitrògen
@@ -49,5 +49,5 @@ beta_r = 9.7E-6             # Factor per dispersió "per Rayleigh"
 beta_total = beta_a + beta_g + beta_NO2 + beta_O3 + beta_r + beta_w
 
 k_total = beta_total*y_atm*l0       # coeficient d'extinció efectiva per l'atmòsfera
-
+k_total = 0     # Estic arreglant això. Poso = 0 perquè l'absorció no conti res per ara.
 # Fonts d'informació de tot això en PDF corresponent.
